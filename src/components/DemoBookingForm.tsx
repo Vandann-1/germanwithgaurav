@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, AlertCircle, Loader2, Calendar, ShieldCheck } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function DemoBookingForm() {
   const [formData, setFormData] = useState({
@@ -39,6 +40,13 @@ export function DemoBookingForm() {
     }
 
     setStatus("submitting");
+    trackEvent("demo_booking", {
+      source: "book_demo_page",
+      course: formData.preferredCourse,
+    });
+    trackEvent("form_submit", {
+      form_name: "demo_booking_form",
+    });
 
     setTimeout(() => {
       setStatus("success");
@@ -47,17 +55,17 @@ export function DemoBookingForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-lg">
-        <div className="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto shadow-md">
+      <div className="bg-[#fef9c3] border-2 border-[#dc2626] rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-lg">
+        <div className="w-16 h-16 bg-[#dc2626] text-[#ffcc00] rounded-full flex items-center justify-center mx-auto shadow-md">
           <CheckCircle2 className="w-9 h-9" />
         </div>
-        <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
+        <h3 className="text-2xl sm:text-3xl font-black text-[#111111]">
           Demo Session Reserved, {formData.name}!
         </h3>
-        <p className="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">
-          We have received your booking request for <strong>{formData.preferredCourse}</strong>. Gaurav or our academic counselor will contact you via WhatsApp/Phone at <strong className="text-slate-900">{formData.phone}</strong> to confirm your slot ({formData.preferredTime}).
+        <p className="text-sm sm:text-base text-[#4b5563] max-w-lg mx-auto leading-relaxed">
+          We have received your booking request for <strong>{formData.preferredCourse}</strong>. Gaurav or our academic counselor will contact you via WhatsApp/Phone at <strong className="text-[#111111]">{formData.phone}</strong> to confirm your slot ({formData.preferredTime}).
         </p>
-        <div className="p-4 bg-white rounded-2xl border border-emerald-200 max-w-md mx-auto text-xs text-slate-600">
+        <div className="p-4 bg-white rounded-2xl border border-[#fde68a] max-w-md mx-auto text-xs text-[#4b5563]">
           <p className="font-bold text-slate-800 mb-1">What happens during the demo?</p>
           <ul className="text-left space-y-1 list-disc pl-4">
             <li>1-on-1 German phonetics and pronunciation diagnostic</li>
@@ -269,7 +277,7 @@ export function DemoBookingForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full py-4 px-6 rounded-xl font-bold text-base bg-amber-400 text-slate-950 hover:bg-amber-500 shadow-md hover:shadow-lg transition-all active:scale-98 flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full py-4 px-6 rounded-xl font-extrabold text-base btn-cta-primary shadow-md hover:shadow-lg transition-all active:scale-98 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
       >
         {status === "submitting" ? (
           <>
@@ -285,7 +293,7 @@ export function DemoBookingForm() {
       </button>
 
       <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-1">
-        <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <ShieldCheck className="w-4 h-4 text-[#dc2626]" />
         <span>100% Free Consultation. No payment or credit card required.</span>
       </div>
     </form>

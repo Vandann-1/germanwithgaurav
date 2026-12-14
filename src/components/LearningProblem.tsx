@@ -5,51 +5,51 @@ import Link from "next/link";
 const struggles = [
   {
     icon: BookX,
-    title: "Grammar Overload",
-    description: "Four cases (der, die, das, den, dem), adjective endings, and rigid word order that leave you freezing before uttering a single sentence.",
+    title: "Hard Cases & Articles",
+    description: "Four cases (der, die, das, den, dem), adjective endings, and strict word order that make you freeze before speaking a sentence.",
   },
   {
     icon: Brain,
-    title: "Vocabulary Decay",
-    description: "Memorising endless isolated word lists only to forget them the instant you attempt to hold a real conversation with a native speaker.",
+    title: "Forgetting Word Lists",
+    description: "Memorising isolated vocabulary in apps only to forget how to connect words when talking to a real person.",
   },
   {
     icon: MicOff,
     title: "Speaking Hesitation",
-    description: "Reading German passages easily on paper, but experiencing sudden paralysis when asked to formulate a spontaneous spoken thought.",
+    description: "Understanding simple German on screen, yet struggling when you need to form a real spoken sentence on your own.",
   },
   {
     icon: RefreshCcw,
-    title: "App-Switching Fatigue",
-    description: "Bouncing between gamified apps, YouTube shorts, and disjointed grammar exercises without ever building connected conversational fluency.",
+    title: "App-Only Confusion",
+    description: "Apps teach simple words and phrases, but never explain why German grammar changes — leaving you stuck after A1.",
   },
   {
     icon: TrendingDown,
-    title: "Loss of Momentum",
-    description: "Starting enthusiastically for two weeks, but losing motivation as soon as sentence structures become complex and guidance is missing.",
+    title: "Losing Momentum",
+    description: "Starting strong for two weeks, then getting stuck when harder A2 and B1 grammar arrives without clear guidance.",
   },
   {
     icon: HelpCircle,
-    title: "Zero Spoken Feedback",
-    description: "Sitting silently in large 25-student classes where the teacher lectures continuously and nobody ever corrects your individual pronunciation.",
+    title: "Crowded Batches",
+    description: "Sitting muted in 25+ student classes where you never get a chance to speak or get personal pronunciation correction.",
   },
 ];
 
 export function LearningProblem() {
   return (
-    <section className="py-16 sm:py-24 bg-[#f7f5f0] border-b border-[#e5e2da]">
+    <section className="py-16 sm:py-24 bg-[#fff9e6] border-b border-[#fde68a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#b91c1c]">
-            THE LEARNER&apos;S DILEMMA
+          <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] px-3 py-1 rounded-full">
+            SIMPLE TO HARD GERMAN
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#121826] tracking-tight">
-            Remember when you started learning German?
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
+            Why German Feels Hard — And How We Make It Simple
           </h2>
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-            At first, picking up greetings felt exciting. But soon, grammar rules piled up, sentences became complicated, and apps failed to give you real speaking ability.
+          <p className="text-base sm:text-lg text-[#4b5563] leading-relaxed">
+            Simple greetings are easy at the start. The real challenge begins when cases, verb positions, and real conversations start — and that is exactly what Gaurav Sir simplifies.
           </p>
         </div>
 
@@ -60,36 +60,36 @@ export function LearningProblem() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl p-6 sm:p-7 border border-[#e5e2da] shadow-xs hover:border-[#b91c1c]/50 transition-colors group"
+                className="bg-white rounded-2xl p-6 sm:p-7 border border-[#fde68a] shadow-xs hover:border-[#dc2626] hover:shadow-md transition-all group"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#fef2f2] text-[#b91c1c] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#fef2f2] border border-[#fecaca] text-[#dc2626] flex items-center justify-center mb-4 group-hover:bg-[#dc2626] group-hover:text-[#ffcc00] transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121826] mb-2">{item.title}</h3>
-                <p className="text-sm text-[#475569] leading-relaxed">{item.description}</p>
+                <h3 className="text-lg font-bold text-[#111111] mb-2">{item.title}</h3>
+                <p className="text-sm text-[#4b5563] leading-relaxed">{item.description}</p>
               </div>
             );
           })}
         </div>
 
         {/* The Transition Callout Card */}
-        <div className="mt-12 max-w-3xl mx-auto bg-white border border-[#e5e2da] rounded-2xl p-8 sm:p-10 shadow-sm text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-2">
-            The Missing Element
-          </p>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#121826] tracking-tight">
-            You don&apos;t need more disconnected lessons.
+        <div className="mt-12 max-w-3xl mx-auto bg-white border-2 border-[#dc2626] rounded-2xl p-8 sm:p-10 shadow-md text-center">
+          <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#92400e] bg-[#fef9c3] px-3 py-1 rounded-full mb-3">
+            The GWG Difference
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
+            Simple Foundations. Hard Grammar Made Crystal Clear.
           </h3>
-          <p className="text-base sm:text-lg text-[#475569] mt-3 leading-relaxed max-w-xl mx-auto">
-            Fluency requires an intentional, structured system: intuitive grammar blueprints, in-class verbal repetition, and personal feedback in batches of 5 to 7 learners.
+          <p className="text-base sm:text-lg text-[#4b5563] mt-3 leading-relaxed max-w-xl mx-auto">
+            With clear grammar logic, live speaking practice every class, and small batches of just 5 to 7 students, you progress smoothly from A1 to B1/B2.
           </p>
           <div className="mt-6">
             <Link
               href="/method"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#121826] text-white font-bold text-xs tracking-wide uppercase hover:bg-[#b91c1c] transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#dc2626] text-white font-bold text-xs tracking-wider uppercase hover:bg-[#b91c1c] transition-colors shadow-sm"
             >
-              <span>Explore The GWG Method</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>See How The GWG Method Works</span>
+              <ArrowRight className="w-4 h-4 text-[#ffcc00]" />
             </Link>
           </div>
         </div>

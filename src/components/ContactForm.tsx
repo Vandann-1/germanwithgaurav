@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -40,6 +41,10 @@ export function ContactForm() {
     }
 
     setStatus("submitting");
+    trackEvent("form_submit", {
+      form_name: "contact_form",
+      course: formData.course,
+    });
 
     // Simulate submission delay and feedback
     setTimeout(() => {
@@ -49,11 +54,11 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-8 text-center space-y-4 shadow-sm">
-        <div className="w-14 h-14 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto shadow-md">
+      <div className="bg-[#fef9c3] border-2 border-[#dc2626] rounded-3xl p-8 text-center space-y-4 shadow-sm">
+        <div className="w-14 h-14 bg-[#dc2626] text-[#ffcc00] rounded-full flex items-center justify-center mx-auto shadow-md">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-2xl font-bold text-slate-900">Thank You, {formData.name}!</h3>
+        <h3 className="text-2xl font-bold text-[#111111]">Thank You, {formData.name}!</h3>
         <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
           Your inquiry has been received. Gaurav or our academic team will reach out to you at <strong className="text-slate-900">{formData.phone}</strong> within 24 hours to guide you on {formData.course}.
         </p>
@@ -211,7 +216,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full py-4 px-6 rounded-xl font-bold text-base bg-amber-400 text-slate-950 hover:bg-amber-500 shadow-md hover:shadow-lg transition-all active:scale-98 flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full py-4 px-6 rounded-xl font-extrabold text-base btn-cta-primary shadow-md hover:shadow-lg transition-all active:scale-98 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
       >
         {status === "submitting" ? (
           <>

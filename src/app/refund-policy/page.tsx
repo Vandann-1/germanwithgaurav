@@ -4,10 +4,33 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | German With Gaurav",
-  description: "Clear and transparent refund and batch transfer policies for German With Gaurav language courses.",
+  title: "Refund & Batch Transfer Policy | German With Gaurav",
+  description:
+    "Transparent refund and batch transfer policies for 5–7 learner German A1, A2, and B1 cohorts at German With Gaurav. Try a free 1-on-1 demo first.",
   alternates: {
-    canonical: "/refund-policy",
+    canonical: "https://germanwithgaurav.com/refund-policy",
+  },
+  openGraph: {
+    title: "Refund & Batch Transfer Policy | German With Gaurav",
+    description:
+      "Transparent refund and batch transfer policies for 5–7 learner German A1, A2, and B1 cohorts at German With Gaurav. Try a free 1-on-1 demo first.",
+    url: "https://germanwithgaurav.com/refund-policy",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Refund Policy - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Refund & Batch Transfer Policy | German With Gaurav",
+    description:
+      "Transparent refund and batch transfer policies for 5–7 learner German A1, A2, and B1 cohorts at German With Gaurav. Try a free 1-on-1 demo first.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

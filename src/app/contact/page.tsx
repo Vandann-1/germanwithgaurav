@@ -14,11 +14,33 @@ import {
 import { InstagramIcon, YoutubeIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
-  title: "Contact German With Gaurav | Pune Language Academy",
+  title: "Contact Us | Pune & Online | German With Gaurav",
   description:
-    "Get in touch with German With Gaurav. Have questions regarding our online German courses, batch schedules, or Goethe exam preparation? Contact our Pune team.",
+    "Contact German With Gaurav in Pune or online across India. Enquire about A1, A2, and B1 German batch schedules, fees, or book a free demo today.",
   alternates: {
-    canonical: "/contact",
+    canonical: "https://germanwithgaurav.com/contact",
+  },
+  openGraph: {
+    title: "Contact Us | Pune & Online | German With Gaurav",
+    description:
+      "Contact German With Gaurav in Pune or online across India. Enquire about A1, A2, and B1 German batch schedules, fees, or book a free demo.",
+    url: "https://germanwithgaurav.com/contact",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Contact German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Pune & Online | German With Gaurav",
+    description:
+      "Contact German With Gaurav in Pune or online across India. Enquire about A1, A2, and B1 German batch schedules, fees, or book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 
@@ -62,34 +84,34 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-6">
               
               {/* WhatsApp Quick Chat */}
-              <div className="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-6 shadow-xs space-y-3">
+              <div className="bg-[var(--color-bg-soft)] border-2 border-[var(--color-secondary)] rounded-3xl p-6 shadow-xs space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--color-secondary)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Instant WhatsApp Support</h3>
-                    <p className="text-xs text-emerald-800 font-medium">Fastest response directly from our team</p>
+                    <h2 className="text-base font-bold text-[var(--color-text)]">Instant WhatsApp Support</h2>
+                    <p className="text-xs text-[var(--color-secondary)] font-semibold">Fastest response directly from our team</p>
                   </div>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
                   Chat with Gaurav or our counselors directly on WhatsApp for quick inquiries regarding seat availability, fees, or upcoming batches.
                 </p>
                 <a
                   href={siteConfig.contact.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm hover:bg-emerald-700 transition-colors shadow"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl btn-cta-primary font-bold text-xs sm:text-sm shadow"
                 >
                   <span>Chat on WhatsApp (+91 99608 86075)</span>
                 </a>
               </div>
 
               {/* Direct Academy Info */}
-              <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-xs space-y-5">
-                <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
+              <div className="bg-white rounded-3xl p-7 border border-[var(--color-border)] shadow-xs space-y-5">
+                <h2 className="text-lg font-bold text-[var(--color-text)] border-b border-[var(--color-border)] pb-3">
                   Academy Contact Information
-                </h3>
+                </h2>
 
                 <div className="space-y-4 text-xs sm:text-sm">
                   <div className="flex items-start gap-3">

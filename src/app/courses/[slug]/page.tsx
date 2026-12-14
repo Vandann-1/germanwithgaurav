@@ -24,20 +24,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const pageTitle = `German ${course.level} Course Online | German With Gaurav`;
+  const pageDescription = `Online ${course.level} German course in small batches of 5–7 with Gaurav Raghuvanshi. 100+ live hours & Goethe ${course.level} exam prep. Book a free demo.`;
+  const canonicalUrl = `https://germanwithgaurav.com/courses/${course.slug}`;
+
   return {
-    title: `${course.title} (Live Online Classes) | German With Gaurav`,
-    description: course.shortDescription,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
-      canonical: `/courses/${course.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${course.title} | German With Gaurav`,
-      description: course.shortDescription,
-      url: `https://germanwithgaurav.com/courses/${course.slug}`,
+      title: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
       type: "website",
       images: [
         {
-          url: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+          url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
           width: 1200,
           height: 630,
           alt: course.title,
@@ -46,8 +50,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${course.title} | German With Gaurav`,
-      description: course.shortDescription,
+      title: pageTitle,
+      description: pageDescription,
+      images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
     },
   };
 }

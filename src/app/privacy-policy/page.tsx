@@ -5,9 +5,32 @@ import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | German With Gaurav",
-  description: "Privacy policy and data protection disclosures for German With Gaurav Language Academy.",
+  description:
+    "Read the privacy policy and student data protection practices for German With Gaurav online German courses in India. Enquire or book a demo safely.",
   alternates: {
-    canonical: "/privacy-policy",
+    canonical: "https://germanwithgaurav.com/privacy-policy",
+  },
+  openGraph: {
+    title: "Privacy Policy | German With Gaurav",
+    description:
+      "Read the privacy policy and student data protection practices for German With Gaurav online German courses in India. Enquire or book a demo safely.",
+    url: "https://germanwithgaurav.com/privacy-policy",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Privacy Policy - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | German With Gaurav",
+    description:
+      "Read the privacy policy and student data protection practices for German With Gaurav online German courses in India. Enquire or book a demo safely.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

@@ -43,17 +43,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const pageTitle = `${path.title} | German With Gaurav`;
+  const pageDescription = `${path.title} online classes for ${path.targetLevel}. Small batches of 5–7 learners led by Gaurav Raghuvanshi (19+ yrs). Book a free demo.`;
+  const canonicalUrl = `https://germanwithgaurav.com/learning-paths/${path.slug}`;
+
   return {
-    title: `${path.title} Roadmap | German With Gaurav`,
-    description: `${path.subtitle} Structured German pathway designed for ${path.targetLevel}. Small batches of 5–7 with Gaurav Raghuvanshi.`,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
-      canonical: `/learning-paths/${path.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${path.title} Roadmap | German With Gaurav`,
-      description: path.subtitle,
-      url: `https://germanwithgaurav.com/learning-paths/${path.slug}`,
+      title: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
       type: "website",
+      images: [
+        {
+          url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+          width: 1200,
+          height: 630,
+          alt: path.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: pageDescription,
+      images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
     },
   };
 }

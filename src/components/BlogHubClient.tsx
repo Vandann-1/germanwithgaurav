@@ -131,7 +131,7 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg sm:text-[19px] font-bold text-[#08175e] leading-snug tracking-tight group-hover:text-amber-600 transition-colors line-clamp-2">
+                <h3 className="text-lg sm:text-[19px] font-bold text-[#111111] leading-snug tracking-tight group-hover:text-[#dc2626] transition-colors line-clamp-2">
                   <Link href={`/blog/${article.slug}`}>
                     {article.title}
                   </Link>
@@ -146,9 +146,9 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
                 <div className="mt-4">
                   <Link
                     href={`/blog/${article.slug}`}
-                    className="inline-flex items-center justify-center px-4 py-1.5 rounded bg-[#ffcc00] hover:bg-[#f59e0b] text-slate-950 font-bold text-xs shadow-none transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg btn-cta-primary font-bold text-xs shadow-none transition-colors"
                   >
-                    Read More
+                    Read {article.title.split(":")[0]}
                   </Link>
                 </div>
               </article>
@@ -179,8 +179,8 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
         
         {/* Widget 1: Popular Posts */}
         <div>
-          <div className="mb-5 pb-2 border-b border-slate-200 relative">
-            <h2 className="text-base sm:text-lg font-bold text-[#08175e] tracking-tight relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-[9px] after:w-full after:h-[2px] after:bg-[#ffcc00]">
+          <div className="mb-5 pb-2 border-b border-[#fde68a] relative">
+            <h2 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-[9px] after:w-full after:h-[2px] after:bg-[#dc2626]">
               Popular Posts
             </h2>
           </div>
@@ -190,7 +190,7 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
               <article key={post.slug} className="flex items-center gap-3.5 group">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200/70 block shadow-2xs"
+                  className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-[#fef9c3] border border-[#fde68a] block shadow-2xs"
                 >
                   <Image
                     src={post.featuredImage}
@@ -202,7 +202,7 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
                 </Link>
 
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-xs sm:text-[13px] font-bold text-[#08175e] leading-snug line-clamp-2 group-hover:text-amber-600 transition-colors">
+                  <h4 className="text-xs sm:text-[13px] font-bold text-[#111111] leading-snug line-clamp-2 group-hover:text-[#dc2626] transition-colors">
                     <Link href={`/blog/${post.slug}`}>
                       {post.title}
                     </Link>
@@ -218,13 +218,13 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
 
         {/* Widget 2: Blog Category */}
         <div>
-          <div className="mb-3 pb-2 border-b border-slate-200 relative">
-            <h2 className="text-base sm:text-lg font-bold text-[#08175e] tracking-tight relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-[9px] after:w-full after:h-[2px] after:bg-[#ffcc00]">
+          <div className="mb-3 pb-2 border-b border-[#fde68a] relative">
+            <h2 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-[9px] after:w-full after:h-[2px] after:bg-[#dc2626]">
               Blog Category
             </h2>
           </div>
 
-          <ul className="divide-y divide-slate-100 text-xs sm:text-sm">
+          <ul className="divide-y divide-[#fef3c7] text-xs sm:text-sm">
             {SIDEBAR_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.value;
               return (
@@ -234,13 +234,13 @@ export function BlogHubClient({ articles, initialCategory = "all" }: BlogHubClie
                     onClick={() => handleCategorySelect(cat.value)}
                     className={`w-full py-2.5 flex items-center justify-between text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? "text-[#08175e] font-bold"
-                        : "text-slate-600 hover:text-[#08175e] font-medium"
+                        ? "text-[#dc2626] font-bold"
+                        : "text-slate-600 hover:text-[#dc2626] font-medium"
                     }`}
                   >
                     <span>{cat.label}</span>
                     {isSelected && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ffcc00]"></span>
+                      <span className="w-2 h-2 rounded-full bg-[#dc2626]"></span>
                     )}
                   </button>
                 </li>

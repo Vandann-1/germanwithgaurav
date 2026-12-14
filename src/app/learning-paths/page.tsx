@@ -14,18 +14,33 @@ import {
   CheckCircle2,
 } from "lucide-react";
 export const metadata: Metadata = {
-  title: "German Learning Paths & Goal-Oriented Roadmaps | German With Gaurav",
+  title: "German Learning Paths & Roadmaps | German With Gaurav",
   description:
-    "Tailored German language tracks for working professionals, university aspirants, everyday life, and Goethe examination preparation. Small batches with 19+ years mentor Gaurav Raghuvanshi.",
+    "Goal-focused German courses for higher studies, engineers, everyday life, and Goethe exams. Small 5–7 learner live batches. Book a free demo.",
   alternates: {
-    canonical: "/learning-paths",
+    canonical: "https://germanwithgaurav.com/learning-paths",
   },
   openGraph: {
-    title: "German Learning Paths & Goal-Oriented Roadmaps | German With Gaurav",
+    title: "German Learning Paths & Roadmaps | German With Gaurav",
     description:
-      "Tailored German language tracks for working professionals, university aspirants, everyday life, and Goethe examination preparation.",
+      "Goal-focused German courses for higher studies, engineers, everyday life, and Goethe exams. Small 5–7 learner live batches. Book a free demo.",
     url: "https://germanwithgaurav.com/learning-paths",
     type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German Learning Paths - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "German Learning Paths & Roadmaps | German With Gaurav",
+    description:
+      "Goal-focused German courses for higher studies, engineers, everyday life, and Goethe exams. Small 5–7 learner live batches. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

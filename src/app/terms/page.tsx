@@ -3,10 +3,33 @@ import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | German With Gaurav",
-  description: "Terms and conditions for enrollment and participation in German With Gaurav courses.",
+  title: "Terms & Conditions | German With Gaurav",
+  description:
+    "Terms and conditions for enrolling in live online A1, A2, and B1 German classes, study materials, and demo sessions at German With Gaurav Academy.",
   alternates: {
-    canonical: "/terms",
+    canonical: "https://germanwithgaurav.com/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | German With Gaurav",
+    description:
+      "Terms and conditions for enrolling in live online A1, A2, and B1 German classes, study materials, and demo sessions at German With Gaurav Academy.",
+    url: "https://germanwithgaurav.com/terms",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Terms & Conditions - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions | German With Gaurav",
+    description:
+      "Terms and conditions for enrolling in live online A1, A2, and B1 German classes, study materials, and demo sessions at German With Gaurav Academy.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

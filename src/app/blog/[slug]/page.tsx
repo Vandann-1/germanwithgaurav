@@ -11,6 +11,7 @@ import { BlogAuthorBox } from "@/components/BlogAuthorBox";
 import { BlogCard } from "@/components/BlogCard";
 import { FinalCTA } from "@/components/FinalCTA";
 import { JsonLd } from "@/components/JsonLd";
+import { ShareCiteWidget } from "@/components/ShareCiteWidget";
 import {
   Calendar,
   Clock,
@@ -40,23 +41,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const canonicalUrl = `https://germanwithgaurav.com/blog/${article.slug}`;
+  const rawTitle = article.title.replace(/:\s*.*$/, "").trim();
+  const baseTitle = (
+    rawTitle.length <= 38
+      ? rawTitle
+      : rawTitle.slice(0, 38).replace(/\s+\S*$/, "")
+  )
+    .replace(/\s*\([^)]*$/, "")
+    .trim();
+  const pageTitle = `${baseTitle} | German With Gaurav`;
+  const pageDescription =
+    article.excerpt.length > 155
+      ? `${article.excerpt.slice(0, 152).trim()}...`
+      : article.excerpt;
+
   return {
-    title: `${article.title} | German With Gaurav`,
-    description: article.excerpt,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
-      canonical: `/blog/${article.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      title: pageTitle,
+      description: pageDescription,
       type: "article",
-      url: `https://germanwithgaurav.com/blog/${article.slug}`,
+      url: canonicalUrl,
       publishedTime: article.publishedDate,
       modifiedTime: article.updatedDate,
       authors: [article.author.name],
       images: [
         {
-          url: article.featuredImage,
+          url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
           width: 1200,
           height: 630,
           alt: article.imageAlt,
@@ -65,9 +81,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
-      images: [article.featuredImage],
+      title: pageTitle,
+      description: pageDescription,
+      images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
     },
   };
 }
@@ -78,7 +94,7 @@ function parseInlineMarkdown(text: string): string {
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(
       /\[(.*?)\]\((.*?)\)/g,
-      '<a href="$2" class="text-[#08175e] font-semibold underline underline-offset-2 hover:text-amber-700 transition-colors">$1</a>'
+      '<a href="$2" class="text-[var(--color-secondary)] font-semibold underline underline-offset-2 hover:text-[var(--color-primary)] transition-colors">$1</a>'
     )
     .replace(
       /`([^`]+)`/g,
@@ -324,11 +340,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
         "@id": "https://germanwithgaurav.com/#gaurav-raghuvanshi",
         name: "Gaurav Raghuvanshi",
         jobTitle: "German Language Teacher & Founder",
-        url: "https://germanwithgaurav.com/about-gaurav-raghuvanshi",
+        url: "https://germanwithgaurav.com/about",
         sameAs: [
           "https://www.youtube.com/@germanwithgaurav",
           "https://www.instagram.com/germanwithgaurav",
-          "https://www.linkedin.com/in/gaurav-raghuvanshi",
+          "https://www.linkedin.com/company/german-with-gaurav/",
         ],
       },
       {
@@ -450,16 +466,16 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
             {/* Key Takeaways Section */}
             {article.keyTakeaways && article.keyTakeaways.length > 0 && (
-              <section className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+              <section className="bg-[var(--color-primary)] text-white rounded-3xl p-6 sm:p-8 space-y-4 shadow-lg">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
                   <BookOpen className="w-4 h-4" />
                   <span>KEY TAKEAWAYS</span>
                 </div>
-                <h3 className="text-xl font-bold text-white">Summary for Fast Review</h3>
-                <ul className="space-y-2.5 text-sm text-slate-300">
+                <h2 className="text-xl font-bold text-white">Summary for Fast Review</h2>
+                <ul className="space-y-2.5 text-sm text-neutral-300">
                   {article.keyTakeaways.map((takeaway, idx) => (
                     <li key={idx} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
                       <span>{takeaway}</span>
                     </li>
                   ))}
@@ -469,24 +485,27 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
             {/* Article Specific FAQs */}
             {article.faqs && article.faqs.length > 0 && (
-              <section className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+              <section className="bg-[var(--color-bg-soft)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 space-y-6">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-secondary)]">
                   <HelpCircle className="w-4 h-4" />
                   <span>COMMONLY ASKED QUESTIONS</span>
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">
+                <h2 className="text-2xl font-black text-[var(--color-text)]">
                   Frequently Asked Questions
-                </h3>
+                </h2>
                 <div className="space-y-4">
                   {article.faqs.map((faq, idx) => (
-                    <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-                      <h4 className="text-base font-bold text-slate-900">{faq.question}</h4>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+                    <div key={idx} className="bg-white p-5 rounded-2xl border border-[var(--color-border)] shadow-2xs space-y-2">
+                      <h3 className="text-base font-bold text-[var(--color-text)]">{faq.question}</h3>
+                      <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">{faq.answer}</p>
                     </div>
                   ))}
                 </div>
               </section>
             )}
+
+            {/* Share / Cite Asset */}
+            <ShareCiteWidget title={article.title} url={canonicalUrl} />
 
             {/* Author Box */}
             <BlogAuthorBox />
@@ -518,8 +537,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
                         <h4 className="text-sm font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
                           {c.title}
                         </h4>
-                        <span className="text-xs text-slate-500 mt-1 flex items-center gap-1 font-medium">
-                          <span>View Course Syllabus</span>
+                        <span className="text-xs text-[var(--color-secondary)] mt-1 flex items-center gap-1 font-bold">
+                          <span>View {c.title} Syllabus</span>
                           <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </Link>
@@ -529,19 +548,19 @@ export default async function BlogArticlePage({ params }: PageProps) {
               )}
 
               {/* Free Demo Banner in Sidebar */}
-              <div className="bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 p-6 rounded-2xl shadow-md space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Free Consultation</p>
-                <h3 className="text-lg font-black leading-tight">
+              <div className="bg-[var(--color-bg-soft)] border-2 border-[var(--color-secondary)] text-[var(--color-text)] p-6 rounded-2xl shadow-md space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-secondary)]">Free Consultation</p>
+                <p className="text-lg font-black leading-tight text-[var(--color-text)]">
                   Start Speaking German with Confidence
-                </h3>
-                <p className="text-xs text-slate-800 leading-relaxed">
+                </p>
+                <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
                   Join a small batch of 5–7 learners. Get your free 10-minute level assessment with Gaurav.
                 </p>
                 <Link
-                  href="/book-a-free-demo"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-950 text-white font-bold text-xs hover:bg-slate-900 transition-colors shadow"
+                  href="/book-demo"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl btn-cta-primary font-bold text-xs shadow"
                 >
-                  <span>Book Free Demo</span>
+                  <span>Schedule Free Demo Class</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>

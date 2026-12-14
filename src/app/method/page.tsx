@@ -21,18 +21,33 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "The GWG Teaching Method | German With Gaurav",
+  title: "GWG Small-Batch Teaching Method | German With Gaurav",
   description:
-    "Discover the GWG 4-pillar methodology: Understand, Practice, Speak, and Master. Learn why our 5–7 student small batches outperform traditional language institutes.",
+    "Discover how Gaurav Raghuvanshi's 4-step teaching method helps 5–7 student batches speak German confidently from week one. Book a free demo.",
   alternates: {
-    canonical: "/method",
+    canonical: "https://germanwithgaurav.com/method",
   },
   openGraph: {
-    title: "The GWG Teaching Method | German With Gaurav",
+    title: "GWG Small-Batch Teaching Method | German With Gaurav",
     description:
-      "Understand, Practice, Speak, and Master: The 4-pillar system developed over 19+ years of teaching German to Indian professionals and university students.",
+      "Discover how Gaurav Raghuvanshi's 4-step teaching method helps 5–7 student batches speak German confidently from week one. Book a free demo.",
     url: "https://germanwithgaurav.com/method",
     type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The GWG Teaching Method",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GWG Small-Batch Teaching Method | German With Gaurav",
+    description:
+      "Discover how Gaurav Raghuvanshi's 4-step teaching method helps 5–7 student batches speak German confidently from week one. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 
@@ -205,32 +220,32 @@ export default function MethodPage() {
             </div>
 
             {/* The GWG Method */}
-            <div className="bg-emerald-50/40 rounded-3xl p-8 border-2 border-emerald-300 shadow-xs space-y-6">
+            <div className="bg-[#fef9c3]/50 rounded-3xl p-8 border-2 border-[#ffcc00] shadow-xs space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#dc2626] text-[#ffcc00] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="text-xl font-black text-charcoal-900">The German With Gaurav Method</h3>
-                  <p className="text-xs text-emerald-800 font-semibold">Small-Batch Conversational Mastery</p>
+                  <p className="text-xs text-[#b91c1c] font-semibold">Small-Batch Conversational Mastery</p>
                 </div>
               </div>
 
               <ul className="space-y-3.5 text-xs sm:text-sm text-charcoal-700">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#dc2626] shrink-0 mt-0.5" />
                   <span><strong>Strict 5–7 student cap:</strong> High individual speaking time. Every single student speaks, answers questions, and roleplays daily.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#dc2626] shrink-0 mt-0.5" />
                   <span><strong>Intuitive grammar logic:</strong> Concepts explained in accessible terms so you grasp the structural symmetry effortlessly.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#dc2626] shrink-0 mt-0.5" />
                   <span><strong>Active pronunciation coaching:</strong> Live correction of vowels, umlauts (ä, ö, ü), and word stress in every session.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#dc2626] shrink-0 mt-0.5" />
                   <span><strong>Consistent mentorship by Gaurav:</strong> 19+ years experience guiding your entire journey from A1 to exam day.</span>
                 </li>
               </ul>

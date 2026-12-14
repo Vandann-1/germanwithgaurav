@@ -8,11 +8,33 @@ import { JsonLd } from "@/components/JsonLd";
 
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQ) | German With Gaurav",
+  title: "German Course FAQs & Batch Info | German With Gaurav",
   description:
-    "Find answers to all questions regarding German language courses, batch sizes, class timings, study materials, Goethe exam preparation, and certifications.",
+    "Answers on online German course fees, batch timings, 5–7 learner cohorts, Goethe-Zertifikat prep, and HD class recordings. Book a free demo.",
   alternates: {
-    canonical: "/faq",
+    canonical: "https://germanwithgaurav.com/faq",
+  },
+  openGraph: {
+    title: "German Course FAQs & Batch Info | German With Gaurav",
+    description:
+      "Answers on online German course fees, batch timings, 5–7 learner cohorts, Goethe-Zertifikat prep, and HD class recordings. Book a free demo.",
+    url: "https://germanwithgaurav.com/faq",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German Course FAQs - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "German Course FAQs & Batch Info | German With Gaurav",
+    description:
+      "Answers on online German course fees, batch timings, 5–7 learner cohorts, Goethe-Zertifikat prep, and HD class recordings. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

@@ -65,6 +65,7 @@ export function CoursePage({ course }: CoursePageProps) {
           instructor: {
             "@id": "https://germanwithgaurav.com/#gaurav-raghuvanshi",
           },
+          maximumAttendeeCapacity: 7,
         },
       },
       {
@@ -77,6 +78,29 @@ export function CoursePage({ course }: CoursePageProps) {
             text: faq.answer,
           },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://germanwithgaurav.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Courses",
+            item: "https://germanwithgaurav.com/courses",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: course.title,
+            item: `https://germanwithgaurav.com/courses/${course.slug}`,
+          },
+        ],
       },
     ],
   };
@@ -123,25 +147,25 @@ export function CoursePage({ course }: CoursePageProps) {
 
               {/* Quick Specs Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
-                <div className="bg-white p-4 rounded-2xl shadow-sm">
+                <div className="bg-white p-4 rounded-2xl border border-[#fde68a] shadow-sm">
                   <div className="flex items-center gap-2 text-charcoal-500 text-xs font-semibold mb-1">
-                    <Clock className="w-4 h-4 text-amber-600" />
+                    <Clock className="w-4 h-4 text-[#eab308]" />
                     <span>Duration</span>
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-charcoal-900">{course.duration}</p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl shadow-sm">
+                <div className="bg-white p-4 rounded-2xl border border-[#fde68a] shadow-sm">
                   <div className="flex items-center gap-2 text-charcoal-500 text-xs font-semibold mb-1">
-                    <Users className="w-4 h-4 text-emerald-600" />
+                    <Users className="w-4 h-4 text-[#dc2626]" />
                     <span>Batch Size</span>
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-charcoal-900">{course.batchSize.split("Maximum")[0].trim()}</p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl shadow-sm col-span-2 sm:col-span-1">
+                <div className="bg-white p-4 rounded-2xl border border-[#fde68a] shadow-sm col-span-2 sm:col-span-1">
                   <div className="flex items-center gap-2 text-charcoal-500 text-xs font-semibold mb-1">
-                    <Award className="w-4 h-4 text-blue-600" />
+                    <Award className="w-4 h-4 text-[#dc2626]" />
                     <span>Exam Prep</span>
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-charcoal-900">Goethe {course.level}</p>
@@ -152,7 +176,7 @@ export function CoursePage({ course }: CoursePageProps) {
               <div className="flex flex-col sm:flex-row items-center gap-3.5 pt-2">
                 <Link
                   href="/book-demo"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-base bg-amber-400 text-charcoal-950 hover:bg-amber-500 shadow-md transition-all active:scale-98"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-base btn-cta-primary shadow-md"
                 >
                   <GraduationCap className="w-5 h-5" />
                   <span>Book Free Demo Session</span>
@@ -163,18 +187,18 @@ export function CoursePage({ course }: CoursePageProps) {
                     href="/syllabus/a1-german-course-syllabus.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-base bg-charcoal-900 text-white hover:bg-[#b91c1c] transition-all shadow-xs group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-base btn-cta-secondary shadow-xs group"
                   >
-                    <FileText className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                    <span>Explore Syllabus (PDF)</span>
-                    <ExternalLink className="w-4 h-4 text-white/70" />
+                    <FileText className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                    <span>Explore {course.level} Syllabus (PDF)</span>
+                    <ExternalLink className="w-4 h-4" />
                   </a>
                 ) : (
                   <a
                     href="#syllabus"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-base bg-charcoal-900 text-white hover:bg-[#b91c1c] transition-all shadow-xs"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-base btn-cta-secondary shadow-xs"
                   >
-                    <span>Explore Syllabus</span>
+                    <span>Explore {course.level} Syllabus</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 )}
@@ -195,7 +219,7 @@ export function CoursePage({ course }: CoursePageProps) {
 
               {/* Trust Callout */}
               <div className="flex items-center gap-2 text-xs text-charcoal-600 pt-1">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#dc2626] shrink-0" />
                 <span>Zero registration fee for consultation. Free level diagnostic included.</span>
               </div>
             </div>
@@ -748,8 +772,9 @@ export function CoursePage({ course }: CoursePageProps) {
               <div className="md:col-span-4 relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src="https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp"
-                  alt="Gaurav Raghuvanshi - German Teacher"
+                  alt="Gaurav Raghuvanshi - German Language Teacher"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 100vw, 300px"
                   className="object-cover object-top"
                 />

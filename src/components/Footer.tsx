@@ -4,171 +4,197 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/data/siteConfig";
+import { trackEvent } from "@/lib/analytics";
 import { InstagramIcon, YoutubeIcon, LinkedinIcon } from "./SocialIcons";
-import { Phone, Mail, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, ArrowUpRight, MapPin } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white text-slate-700 border-t border-slate-200" aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">Footer</h2>
-      
-      {/* Upper Footer: Balanced 4-Column Medium Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <footer
+      className="bg-[var(--color-bg-soft)] text-[var(--color-text-muted)] border-t-4 border-[var(--color-secondary)]"
+      aria-labelledby="footer-heading"
+    >
+      <h2 id="footer-heading" className="sr-only">
+        Website Footer Navigation and Contact Information
+      </h2>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start">
           
-          {/* Column 1: Brand & Direct Contact */}
-          <div className="space-y-3.5">
-            <Link href="/" className="inline-block focus:outline-none" aria-label="German With Gaurav Home">
+          {/* Column 1: Brand & Contact */}
+          <div className="space-y-4">
+            <Link href="/" className="inline-block" aria-label="German With Gaurav Home">
               <Image
                 src="/logo.png"
                 alt="German With Gaurav Logo"
                 width={150}
                 height={42}
-                className="h-8 sm:h-9 w-auto object-contain"
+                loading="lazy"
+                className="h-9 w-auto object-contain"
               />
             </Link>
 
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-              Online German language academy (A1–B1) by Gaurav Raghuvanshi. Interactive batches of 5–7 students with focused Goethe-Zertifikat preparation.
+            <p className="text-sm text-[var(--color-text-muted)]">
+              Online German courses (A1–B1) led by Gaurav Raghuvanshi. Small 5–7 learner batches for students, engineers, and healthcare professionals across India and abroad.
             </p>
 
-            {/* Compact Direct Contact */}
-            <div className="space-y-1.5 text-xs text-slate-600 pt-1">
+            <div className="space-y-2 text-xs sm:text-sm pt-1">
               <p className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="hover:text-slate-950 font-mono font-medium transition-colors">
+                <Phone className="w-4 h-4 text-[var(--color-secondary)] shrink-0" aria-hidden="true" />
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                  onClick={() => trackEvent("phone_click", { location: "footer" })}
+                  className="hover:text-[var(--color-secondary)] font-mono font-semibold text-[var(--color-text)] transition-colors"
+                >
                   {siteConfig.contact.phone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-slate-950 font-medium transition-colors">
+                <Mail className="w-4 h-4 text-[var(--color-secondary)] shrink-0" aria-hidden="true" />
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="hover:text-[var(--color-secondary)] font-medium text-[var(--color-text)] transition-colors"
+                >
                   {siteConfig.contact.email}
                 </a>
               </p>
             </div>
 
-            {/* Social Channels */}
-            <div className="flex items-center gap-2 pt-1">
+            {/* Social & Profile Links */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href={siteConfig.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-white flex items-center justify-center transition-colors border border-slate-200"
-                aria-label="Instagram"
+                className="w-11 h-11 rounded-lg bg-white hover:bg-[var(--color-secondary)] text-[var(--color-text)] hover:text-white flex items-center justify-center transition-colors border border-[var(--color-border)]"
+                aria-label="Follow German With Gaurav on Instagram"
               >
-                <InstagramIcon className="w-3.5 h-3.5" />
+                <InstagramIcon className="w-4 h-4" />
               </a>
               <a
                 href={siteConfig.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors border border-slate-200"
-                aria-label="YouTube"
+                className="w-11 h-11 rounded-lg bg-white hover:bg-[var(--color-secondary)] text-[var(--color-text)] hover:text-white flex items-center justify-center transition-colors border border-[var(--color-border)]"
+                aria-label="Watch German With Gaurav on YouTube"
               >
-                <YoutubeIcon className="w-3.5 h-3.5" />
+                <YoutubeIcon className="w-4 h-4" />
               </a>
               <a
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#0077b5] text-slate-600 hover:text-white flex items-center justify-center transition-colors border border-slate-200"
-                aria-label="LinkedIn"
+                className="w-11 h-11 rounded-lg bg-white hover:bg-[var(--color-secondary)] text-[var(--color-text)] hover:text-white flex items-center justify-center transition-colors border border-[var(--color-border)]"
+                aria-label="Connect with German With Gaurav on LinkedIn"
               >
-                <LinkedinIcon className="w-3.5 h-3.5" />
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.social.googleBusinessProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-white hover:bg-[var(--color-secondary)] text-xs font-bold text-[var(--color-text)] hover:text-white transition-colors border border-[var(--color-border)]"
+                aria-label="Google Business Profile [PLACEHOLDER]"
+              >
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Google Profile</span>
               </a>
             </div>
           </div>
 
           {/* Column 2: Courses */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-900">
-              Courses
+            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[var(--color-text)]">
+              German Courses
             </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/courses/a1" className="hover:text-slate-950 transition-colors flex items-center justify-between">
-                  <span>A1 German (Beginner)</span>
-                  <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">A1</span>
+                <Link href="/courses/a1" className="hover:text-[var(--color-secondary)] transition-colors flex items-center justify-between py-1">
+                  <span>A1 German Beginner Course</span>
+                  <span className="text-xs font-bold text-[var(--color-secondary)] bg-white px-2 py-0.5 rounded border border-[var(--color-border)]">A1</span>
                 </Link>
               </li>
               <li>
-                <Link href="/courses/a2" className="hover:text-slate-950 transition-colors flex items-center justify-between">
-                  <span>A2 German (Elementary)</span>
-                  <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">A2</span>
+                <Link href="/courses/a2" className="hover:text-[var(--color-secondary)] transition-colors flex items-center justify-between py-1">
+                  <span>A2 German Elementary Course</span>
+                  <span className="text-xs font-bold text-[var(--color-secondary)] bg-white px-2 py-0.5 rounded border border-[var(--color-border)]">A2</span>
                 </Link>
               </li>
               <li>
-                <Link href="/courses/b1" className="hover:text-slate-950 transition-colors flex items-center justify-between">
-                  <span>B1 German (Intermediate)</span>
-                  <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">B1</span>
+                <Link href="/courses/b1" className="hover:text-[var(--color-secondary)] transition-colors flex items-center justify-between py-1">
+                  <span>B1 German Intermediate Course</span>
+                  <span className="text-xs font-bold text-[var(--color-secondary)] bg-white px-2 py-0.5 rounded border border-[var(--color-border)]">B1</span>
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:text-slate-950 font-semibold transition-colors flex items-center gap-1 text-slate-800">
-                  <span>All Courses Overview</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                <Link href="/courses" className="hover:text-[var(--color-secondary)] font-semibold transition-colors inline-flex items-center gap-1 text-[var(--color-text)] py-1">
+                  <span>Compare All German Courses</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
                 </Link>
               </li>
               <li>
-                <Link href="/learning-paths" className="hover:text-slate-950 transition-colors">
-                  Goal-Driven Learning Paths
+                <Link href="/learning-paths" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  Goal-Driven German Learning Paths
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Explore & Guides */}
+          {/* Column 3: Guides & Resources */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-900">
-              Explore
+            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[var(--color-text)]">
+              Guides &amp; Academy
             </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/about" className="hover:text-slate-950 transition-colors">
-                  About Gaurav Raghuvanshi
+                <Link href="/about" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  About Instructor Gaurav Raghuvanshi
                 </Link>
               </li>
               <li>
-                <Link href="/method" className="hover:text-slate-950 transition-colors">
-                  The GWG Method
+                <Link href="/method" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  The GWG Small-Batch Method
                 </Link>
               </li>
               <li>
-                <Link href="/learn-german" className="hover:text-slate-950 transition-colors">
-                  CEFR Levels Roadmap
+                <Link href="/learn-german" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  CEFR German Levels Roadmap (A1–C2)
                 </Link>
               </li>
               <li>
-                <Link href="/resources" className="hover:text-slate-950 transition-colors">
-                  Resources &amp; Knowledge Hub
+                <Link href="/resources" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  German Study Resources Hub
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-slate-950 transition-colors">
-                  German Learning Blog
+                <Link href="/blog" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  German Exam &amp; Career Blog
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-slate-950 transition-colors">
-                  Frequently Asked Questions
+                <Link href="/faq" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  German Course FAQs
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Connect & Legal */}
+          {/* Column 4: Connect & Policies */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-900">
-              Connect &amp; Legal
+            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[var(--color-text)]">
+              Enquiry &amp; Policies
             </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/book-demo" className="text-amber-700 hover:text-amber-800 font-bold transition-colors flex items-center gap-1">
-                  <span>Book Free Demo Session</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                <Link
+                  href="/book-demo"
+                  onClick={() => trackEvent("demo_booking", { source: "footer" })}
+                  className="text-[var(--color-secondary)] hover:text-[var(--color-primary)] font-bold transition-colors inline-flex items-center gap-1 py-1"
+                >
+                  <span>Schedule Free 1-on-1 Demo</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -176,30 +202,36 @@ export function Footer() {
                   href={siteConfig.contact.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-700 hover:text-emerald-800 font-bold transition-colors flex items-center gap-1"
+                  onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
+                  className="text-[var(--color-text)] hover:text-[var(--color-secondary)] font-bold transition-colors inline-flex items-center gap-1 py-1"
                 >
-                  <span>WhatsApp Consultation</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <span>WhatsApp Course Consultation</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-slate-950 transition-colors">
-                  Contact Academy
+                <Link href="/contact" className="hover:text-[var(--color-secondary)] transition-colors inline-block py-1">
+                  Contact German With Gaurav
                 </Link>
               </li>
-              <li className="pt-1.5 border-t border-slate-100">
-                <Link href="/privacy-policy" className="hover:text-slate-950 text-xs text-slate-500 transition-colors block">
+              <li className="pt-2 border-t border-[var(--color-border)]">
+                <Link href="/privacy-policy" className="hover:text-[var(--color-secondary)] text-xs transition-colors inline-block py-0.5">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-slate-950 text-xs text-slate-500 transition-colors block">
+                <Link href="/terms" className="hover:text-[var(--color-secondary)] text-xs transition-colors inline-block py-0.5">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:text-slate-950 text-xs text-slate-500 transition-colors block">
+                <Link href="/refund-policy" className="hover:text-[var(--color-secondary)] text-xs transition-colors inline-block py-0.5">
                   Refund &amp; Batch Transfer Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/sitemap" className="hover:text-[var(--color-secondary)] text-xs transition-colors inline-block py-0.5">
+                  HTML Site Map
                 </Link>
               </li>
             </ul>
@@ -208,17 +240,12 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar: Clean, Compact & Perfectly Aligned */}
-      <div className="border-t border-slate-200 bg-slate-50/80 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      {/* Bottom Bar */}
+      <div className="border-t border-[var(--color-border)] bg-white py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--color-text-muted)]">
           <p>© {currentYear} German With Gaurav. All rights reserved.</p>
-          
-          <p className="text-slate-600 font-medium">
-            Created by <span className="font-bold text-slate-900">V2 Labs Global</span>
-          </p>
-
-          <p className="text-slate-500 text-[11px] sm:text-xs">
-            Pune, Maharashtra, India
+          <p className="font-medium text-[var(--color-text)]">
+            Maharashtra (Mumbai &amp; Pune) • Online Across India &amp; Abroad
           </p>
         </div>
       </div>

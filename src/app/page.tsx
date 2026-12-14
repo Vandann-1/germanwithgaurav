@@ -1,33 +1,54 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { faqsData } from "@/data/faqData";
+import { coursesData } from "@/data/coursesData";
 import { Hero } from "@/components/Hero";
-import { TrustCredibility } from "@/components/TrustCredibility";
-import { LearningProblem } from "@/components/LearningProblem";
-import { LearningGoals } from "@/components/LearningGoals";
+import { AudienceSection } from "@/components/AudienceSection";
 import { CourseGrid } from "@/components/CourseGrid";
-import { TeachingMethod } from "@/components/TeachingMethod";
+import { WhySmallBatches } from "@/components/WhySmallBatches";
 import { AboutGauravSection } from "@/components/AboutGauravSection";
-import { StudentExperience } from "@/components/StudentExperience";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { LatestBlogSection } from "@/components/LatestBlogSection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTA } from "@/components/FinalCTA";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
 import { ArrowRight, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "German With Gaurav | Learn German with Clarity. Speak with Confidence.",
+  title: "Online German Classes A1–B1 | German With Gaurav",
   description:
-    "Structured online German language courses (A1, A2, B1) for students, engineers, and healthcare professionals. Small 5–7 student batches led by Gaurav Raghuvanshi with 19+ years of expertise.",
+    "Online German courses A1, A2, B1 for students, engineers & nurses. Small batches of 5–7 with 19+ years' experience in India. Book a free demo.",
   alternates: {
-    canonical: "/",
+    canonical: "https://germanwithgaurav.com",
+  },
+  openGraph: {
+    title: "Online German Classes A1–B1 | German With Gaurav",
+    description:
+      "Online German courses A1, A2, B1 for students, engineers & nurses. Small batches of 5–7 with 19+ years' experience in India. Book a free demo.",
+    url: "https://germanwithgaurav.com",
+    type: "website",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "German With Gaurav - Online German Classes A1 to B1",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Online German Classes A1–B1 | German With Gaurav",
+    description:
+      "Online German courses A1, A2, B1 for students, engineers & nurses. Small batches of 5–7 with 19+ years' experience in India. Book a free demo.",
+    images: [siteConfig.ogImage],
   },
 };
 
 export default function HomePage() {
+  const homepageFaqs = faqsData.slice(0, 8);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -36,18 +57,19 @@ export default function HomePage() {
         "@id": "https://germanwithgaurav.com/#website",
         url: "https://germanwithgaurav.com",
         name: "German With Gaurav",
-        description: "Premium German Language Academy led by German language teacher Gaurav Raghuvanshi",
+        description: siteConfig.description,
         publisher: {
           "@id": "https://germanwithgaurav.com/#organization",
         },
-        inLanguage: "en-US",
+        inLanguage: "en-IN",
       },
       {
-        "@type": "EducationalOrganization",
+        "@type": ["EducationalOrganization", "LocalBusiness"],
         "@id": "https://germanwithgaurav.com/#organization",
         name: "German With Gaurav",
         legalName: siteConfig.legalName,
         url: "https://germanwithgaurav.com",
+        image: siteConfig.ogImage,
         logo: {
           "@type": "ImageObject",
           url: "https://germanwithgaurav.com/logo.png",
@@ -58,6 +80,12 @@ export default function HomePage() {
         },
         telephone: siteConfig.contact.phone,
         email: siteConfig.contact.email,
+        areaServed: [
+          { "@type": "State", name: "Maharashtra" },
+          { "@type": "City", name: "Mumbai" },
+          { "@type": "City", name: "Pune" },
+          { "@type": "Country", name: "India" },
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.contact.address.street,
@@ -89,7 +117,7 @@ export default function HomePage() {
         },
         description: siteConfig.founder.bio,
         url: "https://germanwithgaurav.com/about",
-        image: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+        image: siteConfig.founder.image,
         sameAs: [
           siteConfig.social.instagram,
           siteConfig.social.youtube,
@@ -97,18 +125,54 @@ export default function HomePage() {
         ],
         knowsAbout: [
           "German Language Teaching",
-          "CEFR Curriculum",
-          "Goethe-Zertifikat A1",
-          "Goethe-Zertifikat A2",
-          "Goethe-Zertifikat B1",
-          "German for Indian Students and Professionals",
+          "CEFR Curriculum A1 A2 B1",
+          "Goethe-Zertifikat Exam Preparation",
+          "German for Study Abroad, Engineers & Healthcare Professionals",
+        ],
+      },
+      ...coursesData.map((course) => ({
+        "@type": "Course",
+        "@id": `https://germanwithgaurav.com/courses/${course.slug}#course`,
+        name: course.title,
+        description: course.shortDescription,
+        url: `https://germanwithgaurav.com/courses/${course.slug}`,
+        provider: {
+          "@id": "https://germanwithgaurav.com/#organization",
+        },
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: "online",
+          courseWorkload: course.duration,
+          maximumAttendeeCapacity: 7,
+          instructor: {
+            "@id": "https://germanwithgaurav.com/#gaurav-raghuvanshi",
+          },
+        },
+      })),
+      {
+        "@type": "FAQPage",
+        mainEntity: homepageFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `${faq.directAnswer} ${faq.detailedAnswer}`,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://germanwithgaurav.com",
+          },
         ],
       },
     ],
   };
-
-  // Top 8 homepage FAQs
-  const homepageFaqs = faqsData.slice(0, 8);
 
   return (
     <>
@@ -117,64 +181,58 @@ export default function HomePage() {
       {/* 1. Hero */}
       <Hero />
 
-      {/* 2. Trust / Credibility */}
-      <TrustCredibility />
+      {/* 2. Who It Is For (Students, Engineers, Healthcare) */}
+      <AudienceSection />
 
-      {/* 3. Problem */}
-      <LearningProblem />
-
-      {/* 4. Learning Paths */}
-      <LearningGoals />
-
-      {/* 5. Courses */}
+      {/* 3. Courses A1, A2, B1 */}
       <CourseGrid />
 
-      {/* 6. GWG Method */}
-      <TeachingMethod />
+      {/* 4. Why Small Batches (5–7 Learners) & Method */}
+      <WhySmallBatches />
 
-      {/* 7. About Gaurav */}
+      {/* 5. About Gaurav + Quick Enquiry Form */}
       <AboutGauravSection />
 
-      {/* 8. Student Experience */}
-      <StudentExperience />
-
-      {/* 9. Genuine Testimonials */}
+      {/* 6. Student Results & Verified Google Testimonials */}
       <TestimonialsSection />
 
-      {/* 10. Educational Resources */}
-      <LatestBlogSection />
-
-      {/* 11. FAQ */}
-      <section className="py-16 sm:py-24 bg-[#faf9f6] border-b border-[#e5e2da]" aria-labelledby="home-faq-heading">
+      {/* 7. FAQ (8 Real Student Questions) */}
+      <section
+        className="py-16 sm:py-20 bg-[var(--color-bg-soft)] border-b border-[var(--color-border)]"
+        aria-labelledby="home-faq-heading"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#b91c1c]">
-              CLARITY FIRST
+            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-secondary)] bg-[var(--color-bg-red-soft)] border border-[var(--color-secondary)]/30 px-3.5 py-1 rounded-full">
+              FREQUENTLY ASKED QUESTIONS
             </span>
-            <h2 id="home-faq-heading" className="text-3xl sm:text-4xl font-extrabold text-[#121826] tracking-tight">
+            <h2
+              id="home-faq-heading"
+              className="text-3xl sm:text-4xl font-extrabold text-[var(--color-text)] tracking-tight"
+            >
               Frequently Asked Questions
             </h2>
-            <p className="text-base text-[#475569]">
-              Clear, direct answers regarding course durations, batch sizes, study materials, and Goethe examinations.
+            <p className="text-base text-[var(--color-text-muted)]">
+              Clear answers on course hours, batch sizes, fees, Goethe exams, and free demo sessions.
             </p>
           </div>
 
           <FAQAccordion faqs={homepageFaqs} headingLevel="h3" />
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#121826] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#b91c1c] transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-wider btn-cta-primary shadow-xs"
             >
-              <HelpCircle className="w-4 h-4 text-[#f59e0b]" />
-              <span>View All Academy FAQs</span>
-              <ArrowRight className="w-4 h-4" />
+              <HelpCircle className="w-4 h-4" aria-hidden="true" />
+              <span>View All German Course FAQs</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 12. Final CTA */}
+      {/* 8. Final CTA */}
       <FinalCTA />
     </>
   );

@@ -28,11 +28,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const pageTitle = `${category.name} Guides | German With Gaurav`;
+  const pageDescription = `${category.name}: practical German grammar, exam prep, and career articles for Indian learners from Gaurav Raghuvanshi. Book a free demo.`;
+  const canonicalUrl = `https://germanwithgaurav.com/category/${category.slug}`;
+
   return {
-    title: `${category.name} Articles & Guides | German With Gaurav`,
-    description: category.description,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
-      canonical: `/category/${category.slug}`,
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
+      type: "website",
+      images: [
+        {
+          url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+          width: 1200,
+          height: 630,
+          alt: category.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: pageDescription,
+      images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
     },
   };
 }

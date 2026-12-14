@@ -81,46 +81,46 @@ export function EducatorVideo() {
             <div className="space-y-4">
               
               {/* Topic 1: Education */}
-              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 hover:border-amber-400 transition-colors">
+              <div className="bg-[#fffdf7] p-5 rounded-2xl border border-[#fde68a] hover:border-[#dc2626] transition-colors">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#fef9c3] text-[#dc2626] flex items-center justify-center shrink-0">
                     <GraduationCap className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Education Costs
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
                   Key differences that impact your future: public universities across Germany offer world-class tuition-free degrees, making higher education remarkably affordable.
                 </p>
               </div>
 
               {/* Topic 2: Employment */}
-              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 hover:border-amber-400 transition-colors">
+              <div className="bg-[#fffdf7] p-5 rounded-2xl border border-[#fde68a] hover:border-[#dc2626] transition-colors">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#fef2f2] text-[#dc2626] flex items-center justify-center shrink-0">
                     <Briefcase className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Employment Opportunities
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
                   Better career scope in Germany: unprecedented demand for skilled international engineers, healthcare professionals, and technical specialists who speak German.
                 </p>
               </div>
 
               {/* Topic 3: Work Culture */}
-              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 hover:border-amber-400 transition-colors">
+              <div className="bg-[#fffdf7] p-5 rounded-2xl border border-[#fde68a] hover:border-[#dc2626] transition-colors">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#fef9c3] text-[#b45309] flex items-center justify-center shrink-0">
                     <HeartHandshake className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Work Culture
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
                   A balanced and professional environment: 30 days mandatory annual leave, regulated working hours, respect for personal boundaries, and long-term stability.
                 </p>
               </div>
@@ -133,9 +133,9 @@ export function EducatorVideo() {
                 href={siteConfig.contact.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-colors shadow"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#dc2626] text-white font-bold text-sm hover:bg-[#b91c1c] transition-colors shadow"
               >
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4 text-[#ffcc00]" />
                 <span>Register Interest via WhatsApp</span>
               </a>
             </div>

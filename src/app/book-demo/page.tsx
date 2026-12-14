@@ -11,18 +11,33 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Book a Free Demo Class | German With Gaurav",
+  title: "Book a Free German Demo Class | German With Gaurav",
   description:
-    "Schedule a free 1-on-1 German demo consultation with Gaurav Raghuvanshi. Receive a 10-minute level diagnostic, batch schedule recommendations, and a personalized study roadmap.",
+    "Book a free 1-on-1 German demo class with Gaurav Raghuvanshi. Get a 10-minute level assessment, batch timings, and study roadmap for A1–B1 today.",
   alternates: {
-    canonical: "/book-demo",
+    canonical: "https://germanwithgaurav.com/book-demo",
   },
   openGraph: {
-    title: "Book a Free Demo Class | German With Gaurav",
+    title: "Book a Free German Demo Class | German With Gaurav",
     description:
-      "Schedule a free 1-on-1 German demo consultation with Gaurav Raghuvanshi. Receive a 10-minute level diagnostic and personalized study roadmap.",
+      "Book a free 1-on-1 German demo class with Gaurav Raghuvanshi. Get a 10-minute level assessment, batch timings, and study roadmap for A1–B1.",
     url: "https://germanwithgaurav.com/book-demo",
     type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Book a Free German Demo Class - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Free German Demo Class | German With Gaurav",
+    description:
+      "Book a free 1-on-1 German demo class with Gaurav Raghuvanshi. Get a 10-minute level assessment, batch timings, and study roadmap for A1–B1.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 
@@ -59,10 +74,10 @@ export default function BookDemoPage() {
 
               {/* What Happens in Demo */}
               <div className="bg-[var(--sand-50)] rounded-2xl p-6 border border-[var(--sand-300)] space-y-4">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-charcoal-900 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <h2 className="text-sm font-bold uppercase tracking-wider text-charcoal-900 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--color-secondary)]" />
                   <span>What You Get in Your Session:</span>
-                </h3>
+                </h2>
                 <ul className="space-y-3 text-xs sm:text-sm text-charcoal-700">
                   <li className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />

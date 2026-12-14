@@ -783,4 +783,193 @@ The Genitive case shows **possession or relationship**, equivalent to English *"
     relatedCourses: ["a1", "a2"],
     relatedArticles: ["a1-vs-a2-german-level", "german-language-levels-explained-a1-to-c2"],
   },
+  {
+    slug: "documents-needed-to-study-in-germany",
+    title: "Documents Needed to Study in Germany: Complete Checklist",
+    excerpt:
+      "Checklist of documents needed to study in Germany for Indian students: APS certificate, blocked account, university LORs, and Goethe German proof.",
+    category: "Germany Careers",
+    categorySlug: "germany-careers",
+    publishedDate: "July 18, 2026",
+    updatedDate: "2026-07-18",
+    readTime: "7 Min Read",
+    author: {
+      name: "Gaurav Raghuvanshi",
+      role: "Founder & Lead German Trainer (19+ Years Experience)",
+      avatar: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+    },
+    featuredImage: "/images/study-in-germany-campus.jpg",
+    imageAlt: "Indian university students preparing documents to study in Germany",
+    directAnswer:
+      "Indian students applying to study in Germany need academic transcripts, an APS certificate, university admission letter, blocked account (Sperrkonto) proof, health insurance, passport, and language proficiency certificates (IELTS/TOEFL plus A1–B1 German).",
+    tableOfContents: [
+      { id: "academic-aps", title: "1. Academic Transcripts & APS Certificate" },
+      { id: "language-certificates", title: "2. German & English Language Proof" },
+      { id: "financial-visa", title: "3. Blocked Account (Sperrkonto) & Visa Papers" },
+      { id: "timeline-tips", title: "4. Recommended Preparation Timeline" },
+    ],
+    content: `
+Planning higher education in Germany requires early document organization alongside your German language preparation. Indian applicants must clear APS verification, university admission portals (uni-assist), and German student visa documentation.
+
+## 1. Academic Transcripts & APS Certificate
+
+For Indian students, the **Academic Evaluation Centre (APS) certificate** is mandatory before applying for a German student visa. Keep attested copies of Class 10, Class 12, semester marksheets, degree certificates, and valid passport ready months before your intake deadline.
+
+## 2. German & English Language Proof
+
+Even when applying to English-taught Master's degrees (with IELTS/TOEFL), learning German up to [A1 German Beginner Course](/courses/a1), [A2 German Elementary Course](/courses/a2), or [B1 German Intermediate Course](/courses/b1) helps you secure part-time working-student (Werkstudent) roles and daily housing faster. German-taught degrees and Studienkolleg tracks require certified B1–C1 German certificates.
+
+## 3. Blocked Account (Sperrkonto) & Visa Papers
+
+You will need a university admission letter (Zulassungsbescheid), a German blocked account proof meeting current statutory living-expense requirements, health insurance confirmation, Statement of Purpose (Motivationsschreiben), and Europass CV.
+
+## 4. Recommended Preparation Timeline
+
+Start your A1 and A2 German batches 9 to 12 months before your intended Winter or Summer semester so your Goethe certificate and APS paperwork are complete without last-minute stress.
+    `,
+    keyTakeaways: [
+      "Indian students require an APS certificate prior to student visa application.",
+      "Keep transcripts, SOP, LORs, blocked account proof, and health insurance organized.",
+      "Completing A1 to B1 German before arrival unlocks student jobs and smooth housing.",
+    ],
+    faqs: [
+      {
+        question: "Do I need German for English-taught degrees in Germany?",
+        answer:
+          "While admission may require only IELTS/TOEFL, completing A1–B1 German is strongly recommended for student jobs, internships, and daily bureaucracy.",
+      },
+      {
+        question: "When should I start learning German before my intake?",
+        answer:
+          "Begin at least 9 to 12 months before departure so you can comfortably finish A1, A2, or B1 alongside your APS and university applications.",
+      },
+    ],
+    relatedCourses: ["a1", "a2", "b1"],
+    relatedArticles: ["how-long-does-it-take-to-reach-b1-level", "goethe-vs-telc-vs-testdaf"],
+  },
+  {
+    slug: "german-for-nurses-b2-requirement-explained",
+    title: "German for Nurses: B2 Requirement & Path Explained",
+    excerpt:
+      "Learn why nurses moving to Germany need B2 German, how A1–B1 builds the base, and how healthcare professionals clear recognition exams.",
+    category: "Germany Careers",
+    categorySlug: "germany-careers",
+    publishedDate: "July 20, 2026",
+    updatedDate: "2026-07-20",
+    readTime: "6 Min Read",
+    author: {
+      name: "Gaurav Raghuvanshi",
+      role: "Founder & Lead German Trainer (19+ Years Experience)",
+      avatar: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+    },
+    featuredImage: "/images/germany-work-visa.jpg",
+    imageAlt: "Healthcare professionals and nurses preparing German B2 certification for Germany",
+    directAnswer:
+      "Most German state nursing boards require CEFR B2 German (Goethe, telc, or ÖSD B2) for full professional recognition (Anerkennung). Nurses begin with structured A1, A2, and B1 foundation courses before specialized B2 clinical communication.",
+    tableOfContents: [
+      { id: "why-b2-nurses", title: "Why Hospitals in Germany Require B2 for Nurses" },
+      { id: "a1-to-b1-foundation", title: "Building Your A1, A2 & B1 Foundation First" },
+      { id: "anerkennung-steps", title: "Nursing Recognition (Anerkennung) & Visa Steps" },
+    ],
+    content: `
+Germany faces an urgent demand for qualified nurses and healthcare professionals. However, safe patient care requires strong spoken and written German before full professional licensing (Anerkennung).
+
+## Why Hospitals in Germany Require B2 for Nurses
+
+State nursing authorities across Germany normally require **CEFR B2** certification (Goethe, telc, or ÖSD B2—and in some states specialized medical German) before granting full license recognition as a *Pflegefachkraft*. At B2, you must document patient charts accurately, understand doctor instructions, and speak calmly with families.
+
+## Building Your A1, A2 & B1 Foundation First
+
+You cannot rush straight to B2 without rock-solid basics. Nurses who skip grammar fundamentals in crowded batches struggle when B2 medical texts begin. Starting with our small 5–7 learner [A1 German Course](/courses/a1), [A2 German Course](/courses/a2), and [B1 German Course](/courses/b1) ensures your cases, passive voice, and pronunciation are fluent before advanced clinical modules.
+
+## Nursing Recognition (Anerkennung) & Visa Steps
+
+Many hospitals sponsor relocation once candidates complete B1 or B2 in India. Book a free consultation to plan your step-by-step schedule from zero knowledge to B1/B2 exam readiness.
+    `,
+    keyTakeaways: [
+      "Full nursing recognition (Anerkennung) in Germany typically requires B2 German.",
+      "Strong A1–B1 grammar and daily speaking habits make B2 exams far easier to pass.",
+      "Small 5–7 student batches give nurses essential daily speaking and listening drills.",
+    ],
+    faqs: [
+      {
+        question: "Can nurses travel to Germany with B1 German?",
+        answer:
+          "Some employer adaptation programs allow entry at B1 if you complete B2 in Germany, while direct full recognition usually requires B2 beforehand.",
+      },
+      {
+        question: "How does GWG help nurses start from scratch?",
+        answer:
+          "Our live 5–7 student A1, A2, and B1 cohorts build crystal-clear grammar and spoken confidence with daily instructor feedback before specialized B2 preparation.",
+      },
+    ],
+    relatedCourses: ["a1", "a2", "b1"],
+    relatedArticles: ["how-much-german-do-you-need-to-work-in-germany", "goethe-vs-telc-vs-testdaf"],
+  },
+  {
+    slug: "goethe-vs-telc-vs-testdaf",
+    title: "Goethe vs TELC vs TestDaF: Which German Exam Is Best?",
+    excerpt:
+      "Compare Goethe-Zertifikat, telc Deutsch, and TestDaF exams for German visas, universities, engineers, and nurses. Choose the right test today.",
+    category: "German Exams",
+    categorySlug: "german-exams",
+    publishedDate: "July 22, 2026",
+    updatedDate: "2026-07-22",
+    readTime: "7 Min Read",
+    author: {
+      name: "Gaurav Raghuvanshi",
+      role: "Founder & Lead German Trainer (19+ Years Experience)",
+      avatar: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+    },
+    featuredImage: "/images/blog/language-levels.png",
+    imageAlt: "Comparison of Goethe-Zertifikat, telc, and TestDaF German language examinations",
+    directAnswer:
+      "Choose Goethe-Zertifikat for visas, spouses, and flexible testing centers across India; choose telc Deutsch for nursing and German workplace recognition; choose TestDaF for German-taught university admissions at B2–C1.",
+    tableOfContents: [
+      { id: "goethe-overview", title: "1. Goethe-Zertifikat (A1–C2)" },
+      { id: "telc-overview", title: "2. telc Deutsch (Work, Nurses & Residence)" },
+      { id: "testdaf-overview", title: "3. TestDaF (German University Admission)" },
+      { id: "which-to-choose", title: "4. How to Pick the Right Exam for Your Goal" },
+    ],
+    content: `
+Once you learn German, German embassies, employers, and universities ask for an official standardized certificate. The three most recognized exams for Indian learners are **Goethe-Zertifikat**, **telc**, and **TestDaF**.
+
+## 1. Goethe-Zertifikat (A1–C2)
+
+Administered worldwide including Max Mueller Bhavan centres in Mumbai, Pune, Delhi, Bengaluru, and Chennai, Goethe exams are universally accepted for spouse visas (A1), Opportunity Cards, corporate hiring, and Studienkolleg (B1/B2). Start with our [A1 German Course](/courses/a1), [A2 German Course](/courses/a2), or [B1 German Course](/courses/b1).
+
+## 2. telc Deutsch (Work, Nurses & Residence)
+
+**telc** is widely accepted across Germany for employment visas and nursing recognition (including *telc Deutsch B1·B2 Pflege*). Its format focuses strongly on practical workplace and daily dialogues.
+
+## 3. TestDaF (German University Admission)
+
+**TestDaF** specifically tests academic German at B2–C1 level for direct admission to German-taught university degree programs.
+
+## 4. How to Pick the Right Exam for Your Goal
+
+- **Spouse Visa / Beginner Proof:** Goethe Start Deutsch A1
+- **Chancenkarte / Work / General Fluency:** Goethe B1/B2 or telc B1/B2
+- **German-Taught University Degrees:** TestDaF or Goethe C1
+    `,
+    keyTakeaways: [
+      "Goethe-Zertifikat has the widest availability across Indian cities via Max Mueller Bhavan.",
+      "telc is popular for nurses and German workplace recognition.",
+      "TestDaF targets B2–C1 academic proficiency for German-taught university entry.",
+    ],
+    faqs: [
+      {
+        question: "Which German exam is easiest to book in India?",
+        answer:
+          "Goethe-Zertifikat exams are conducted most frequently across major Indian cities like Mumbai, Pune, New Delhi, Bengaluru, Chennai, and Kolkata.",
+      },
+      {
+        question: "Does German With Gaurav prepare students for Goethe exams?",
+        answer:
+          "Yes. All A1, A2, and B1 courses embed weekly timed Goethe exam simulations across Listening, Reading, Writing, and Speaking.",
+      },
+    ],
+    relatedCourses: ["a1", "a2", "b1"],
+    relatedArticles: ["goethe-zertifikat-a1-exam-guide", "german-for-nurses-b2-requirement-explained"],
+  },
 ];

@@ -6,11 +6,33 @@ import { FinalCTA } from "@/components/FinalCTA";
 import { ArrowRight, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "German Learning Pathway & CEFR Levels Roadmap | German With Gaurav",
+  title: "CEFR German Levels Guide A1–C2 | German With Gaurav",
   description:
-    "Complete CEFR German language roadmap for Indian students and professionals. Understand A1, A2, and B1 course milestones, Goethe exam requirements, and study hours with German With Gaurav.",
+    "Understand CEFR German levels A1, A2, B1, B2, and C1 for visas, universities, and jobs in Germany. Check hours needed and book a free demo today.",
   alternates: {
-    canonical: "/learn-german",
+    canonical: "https://germanwithgaurav.com/learn-german",
+  },
+  openGraph: {
+    title: "CEFR German Levels Guide A1–C2 | German With Gaurav",
+    description:
+      "Understand CEFR German levels A1, A2, B1, B2, and C1 for visas, universities, and jobs in Germany. Check hours needed and book a free demo.",
+    url: "https://germanwithgaurav.com/learn-german",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "CEFR German Levels Roadmap Guide",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CEFR German Levels Guide A1–C2 | German With Gaurav",
+    description:
+      "Understand CEFR German levels A1, A2, B1, B2, and C1 for visas, universities, and jobs in Germany. Check hours needed and book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

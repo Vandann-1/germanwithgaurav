@@ -15,11 +15,33 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Site Map | German With Gaurav",
+  title: "Website Directory & Sitemap | German With Gaurav",
   description:
-    "Comprehensive directory and site map of all German language courses, learning paths, educational guides, and academy resources at German With Gaurav.",
+    "Browse all German A1, A2, and B1 courses, learning paths, Goethe exam guides, FAQs, and student resources at German With Gaurav. Book a free demo.",
   alternates: {
-    canonical: "/sitemap",
+    canonical: "https://germanwithgaurav.com/sitemap",
+  },
+  openGraph: {
+    title: "Website Directory & Sitemap | German With Gaurav",
+    description:
+      "Browse all German A1, A2, and B1 courses, learning paths, Goethe exam guides, FAQs, and student resources at German With Gaurav. Book a free demo.",
+    url: "https://germanwithgaurav.com/sitemap",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German With Gaurav Sitemap",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Directory & Sitemap | German With Gaurav",
+    description:
+      "Browse all German A1, A2, and B1 courses, learning paths, Goethe exam guides, FAQs, and student resources at German With Gaurav. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

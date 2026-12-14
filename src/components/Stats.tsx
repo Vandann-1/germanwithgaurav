@@ -14,8 +14,8 @@ export function Stats({ items = statisticsData.slice(0, 4), variant = "dark", cl
     <section
       className={`py-12 sm:py-16 ${
         isDark
-          ? "bg-[#08175e] text-white border-y border-[#050f42]"
-          : "bg-amber-50/60 text-slate-900 border-y border-amber-200/60"
+          ? "bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#991b1b] text-white border-y-2 border-[#ffcc00]"
+          : "bg-[#fef9c3]/60 text-[#111111] border-y border-[#fde68a]"
       } ${className}`}
       aria-label="Academy Statistics and Achievements"
     >
@@ -26,27 +26,27 @@ export function Stats({ items = statisticsData.slice(0, 4), variant = "dark", cl
               key={stat.id}
               className={`flex flex-col items-center text-center p-4 sm:p-6 rounded-2xl ${
                 isDark
-                  ? "bg-white/5 border border-white/10"
-                  : "bg-white border border-amber-200/80 shadow-2xs"
+                  ? "bg-black/20 border border-[#ffcc00]/30"
+                  : "bg-white border border-[#fde68a] shadow-2xs"
               }`}
             >
               <span
                 className={`text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight ${
-                  isDark ? "text-amber-400" : "text-amber-600"
+                  isDark ? "text-[#ffcc00]" : "text-[#dc2626]"
                 }`}
               >
                 {stat.value}
               </span>
               <span
                 className={`text-xs sm:text-sm font-bold uppercase tracking-wider mt-2 ${
-                  isDark ? "text-white" : "text-slate-900"
+                  isDark ? "text-white" : "text-[#111111]"
                 }`}
               >
                 {stat.label}
               </span>
               <p
                 className={`text-xs mt-1.5 max-w-xs ${
-                  isDark ? "text-white/70" : "text-slate-600"
+                  isDark ? "text-white/80" : "text-[#4b5563]"
                 }`}
               >
                 {stat.description}

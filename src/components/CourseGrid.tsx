@@ -10,22 +10,24 @@ interface CourseGridProps {
 
 export function CourseGrid({
   showHeading = true,
-  heading = "Structured German Courses: A1 to B1",
-  subheading = "Progress smoothly from absolute beginner to confident independent speaker with our live, small-batch curriculum.",
+  heading = "Online German Courses: A1, A2 & B1",
+  subheading = "Progress from simple beginner German in A1 to complex grammar, workplace speaking, and Goethe exam readiness in A2 and B1.",
 }: CourseGridProps) {
   return (
-    <section className="py-16 sm:py-24 bg-[#faf9f6] border-b border-[#e5e2da]" aria-labelledby="courses-heading">
+    <section
+      className="py-16 sm:py-20 bg-[var(--color-bg-soft)] border-b border-[var(--color-border)]"
+      aria-labelledby="courses-heading"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {showHeading && (
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#b91c1c]">
-              LIVE INSTRUCTIONAL CURRICULUM
+            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-secondary)] bg-[var(--color-bg-red-soft)] border border-[var(--color-secondary)]/30 px-3.5 py-1 rounded-full">
+              CEFR STRUCTURED COURSES
             </span>
-            <h2 id="courses-heading" className="text-3xl sm:text-4xl font-extrabold text-[#121826] tracking-tight">
+            <h2 id="courses-heading" className="text-3xl sm:text-4xl font-extrabold text-[var(--color-text)] tracking-tight">
               {heading}
             </h2>
-            <p className="text-base sm:text-lg text-[#475569]">
+            <p className="text-base text-[var(--color-text-muted)]">
               {subheading}
             </p>
           </div>
@@ -36,7 +38,6 @@ export function CourseGrid({
             <CourseCard key={course.slug} course={course} />
           ))}
         </div>
-
       </div>
     </section>
   );

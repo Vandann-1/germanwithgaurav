@@ -21,7 +21,6 @@ export function FAQAccordion({
   categories = [],
   headingLevel = "h3",
 }: FAQAccordionProps) {
-  // Store open state by FAQ id (first item open by default)
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     [faqs[0]?.id || ""]: true,
   });
@@ -47,8 +46,8 @@ export function FAQAccordion({
               onClick={() => onSelectCategory && onSelectCategory(cat)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-[#121826] text-white shadow-xs"
-                  : "bg-white text-[#475569] border border-[#e5e2da] hover:bg-[#ede8df]"
+                  ? "bg-[#dc2626] text-[#ffcc00] shadow-xs"
+                  : "bg-white text-[#4b5563] border border-[#fde68a] hover:bg-[#fef9c3]"
               }`}
             >
               {cat}
@@ -58,7 +57,7 @@ export function FAQAccordion({
       )}
 
       {/* Accordion Box */}
-      <div className="border border-[#e5e2da] rounded-2xl divide-y divide-[#e5e2da] bg-white shadow-xs overflow-hidden">
+      <div className="border border-[#fde68a] rounded-2xl divide-y divide-[#fde68a] bg-white shadow-xs overflow-hidden">
         {faqs.map((faq) => {
           const isOpen = !!openIds[faq.id];
           return (
@@ -66,7 +65,7 @@ export function FAQAccordion({
               <button
                 type="button"
                 onClick={() => toggleFAQ(faq.id)}
-                className="w-full px-6 py-5 flex items-center text-left gap-4 hover:bg-[#faf9f6] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#b91c1c] cursor-pointer"
+                className="w-full px-6 py-5 flex items-center text-left gap-4 hover:bg-[#fffdf7] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${faq.id}`}
                 id={`faq-btn-${faq.id}`}
@@ -74,7 +73,7 @@ export function FAQAccordion({
                 {/* Left Toggle Icon */}
                 <div
                   className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                    isOpen ? "bg-[#b91c1c] text-white" : "bg-[#ede8df] text-[#121826]"
+                    isOpen ? "bg-[#dc2626] text-[#ffcc00]" : "bg-[#fef9c3] text-[#dc2626] border border-[#fde047]"
                   }`}
                 >
                   {isOpen ? (
@@ -85,7 +84,7 @@ export function FAQAccordion({
                 </div>
 
                 {/* Question Title */}
-                <HeadingTag className="text-base sm:text-lg font-bold text-[#121826] tracking-tight leading-snug flex-1">
+                <HeadingTag className="text-base sm:text-lg font-bold text-[#111111] tracking-tight leading-snug flex-1">
                   {faq.question}
                 </HeadingTag>
               </button>
@@ -96,11 +95,11 @@ export function FAQAccordion({
                   id={`faq-panel-${faq.id}`}
                   role="region"
                   aria-labelledby={`faq-btn-${faq.id}`}
-                  className="border-t border-[#f7f5f0] px-6 py-5 pl-16 text-[#475569] text-sm sm:text-base leading-relaxed bg-[#fbfbf9]"
+                  className="border-t border-[#fef3c7] px-6 py-5 pl-16 text-[#4b5563] text-sm sm:text-base leading-relaxed bg-[#fffdf7]"
                 >
                   <p className="leading-relaxed font-normal">{faq.directAnswer}</p>
                   {faq.detailedAnswer && faq.detailedAnswer !== faq.directAnswer && (
-                    <p className="mt-3 text-[#64748b] text-xs sm:text-sm leading-relaxed border-l-2 border-[#b91c1c]/40 pl-3">
+                    <p className="mt-3 text-[#6b7280] text-xs sm:text-sm leading-relaxed border-l-2 border-[#dc2626]/50 pl-3">
                       {faq.detailedAnswer}
                     </p>
                   )}

@@ -47,7 +47,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           <li className="flex items-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-amber-600 transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#4b5563] hover:text-[#dc2626] transition-colors"
             >
               <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Home</span>
@@ -57,15 +57,15 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             const isLast = index === items.length - 1;
             return (
               <li key={index} className="flex items-center gap-2">
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#9ca3af]" aria-hidden="true" />
                 {isLast || !item.href ? (
-                  <span className="font-medium text-slate-800" aria-current="page">
+                  <span className="font-semibold text-[#111111]" aria-current="page">
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-amber-600 transition-colors"
+                    className="text-[#4b5563] hover:text-[#dc2626] transition-colors"
                   >
                     {item.label}
                   </Link>

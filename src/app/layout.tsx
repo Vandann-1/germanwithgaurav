@@ -1,38 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BatchPosterModal } from "@/components/BatchPosterModal";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { siteConfig } from "@/data/siteConfig";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
 });
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
   display: "swap",
-  weight: ["600", "700", "800"],
+  weight: ["700", "800"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#faf9f6",
+  themeColor: "#b91c1c",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: "German With Gaurav | Premium German Language Academy",
-    template: "%s | German With Gaurav",
-  },
+  title: "Online German Classes A1–B1 | German With Gaurav",
   description: siteConfig.description,
+  verification: {
+    google: siteConfig.googleSiteVerification,
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },
@@ -42,47 +44,46 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   keywords: [
-    "German Language Academy",
-    "German With Gaurav",
+    "learn German online",
+    "German classes online India",
+    "German classes in Mumbai",
+    "German A1 course",
+    "German A2 course",
+    "German B1 course",
+    "Goethe exam preparation",
+    "German for study abroad",
+    "German for nurses",
+    "German for engineers",
+    "German for healthcare professionals",
     "Gaurav Raghuvanshi",
-    "A1 German course",
-    "A2 German course",
-    "B1 German course",
-    "Goethe-Zertifikat preparation",
-    "Learn German online India",
-    "German classes Pune",
-    "German for engineers and professionals",
-    "German university language requirements",
   ],
   authors: [{ name: "Gaurav Raghuvanshi", url: siteConfig.url }],
   creator: "Gaurav Raghuvanshi",
   publisher: "German With Gaurav",
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "German With Gaurav | Premium German Language Academy",
+    title: "Online German Classes A1–B1 | German With Gaurav",
     description: siteConfig.description,
     images: [
       {
-        url: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "German With Gaurav - Learn German with Clarity and Confidence",
+        alt: "German With Gaurav - Online German Language Courses A1 to B1",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "German With Gaurav | Premium German Language Academy",
+    title: "Online German Classes A1–B1 | German With Gaurav",
     description: siteConfig.description,
-    images: [
-      "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
-    ],
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -102,15 +103,32 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || siteConfig.ga4MeasurementId;
+
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${inter.variable} ${montserrat.variable} h-full scroll-smooth overflow-x-hidden`}
     >
-      <body className="min-h-full flex flex-col bg-[#faf9f6] text-[#121826] antialiased font-sans overflow-x-hidden selection:bg-red-50 selection:text-red-900">
+      <body className="min-h-full flex flex-col bg-[var(--color-bg)] text-[var(--color-text)] antialiased font-sans overflow-x-hidden">
+        {/* Google Analytics 4 (replace [PLACEHOLDER_GA4_MEASUREMENT_ID] or set NEXT_PUBLIC_GA_MEASUREMENT_ID) */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${gaId}');
+          `}
+        </Script>
+
         <Navbar />
         <main className="flex-1 w-full overflow-x-hidden">{children}</main>
         <Footer />
+        <FloatingWhatsApp />
         <BatchPosterModal />
       </body>
     </html>

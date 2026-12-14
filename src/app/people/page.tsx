@@ -9,11 +9,33 @@ import { Award, CheckCircle2, ArrowRight } from "lucide-react";
 import { LinkedinIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
-  title: "People at GWG | Instructors & Educators | German With Gaurav",
+  title: "Educators & Advisors | German With Gaurav",
   description:
-    "Meet the passionate educators behind German With Gaurav: Founder Gaurav Raghuvanshi and native German advisor Frau Caprice.",
+    "Meet Gaurav Raghuvanshi (19+ yrs experience) and native German advisor Frau Caprice guiding students, engineers, and nurses. Book a free demo.",
   alternates: {
-    canonical: "/people",
+    canonical: "https://germanwithgaurav.com/people",
+  },
+  openGraph: {
+    title: "Educators & Advisors | German With Gaurav",
+    description:
+      "Meet Gaurav Raghuvanshi (19+ yrs experience) and native German advisor Frau Caprice guiding students, engineers, and nurses. Book a free demo.",
+    url: "https://germanwithgaurav.com/people",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Educators at German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Educators & Advisors | German With Gaurav",
+    description:
+      "Meet Gaurav Raghuvanshi (19+ yrs experience) and native German advisor Frau Caprice guiding students, engineers, and nurses. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

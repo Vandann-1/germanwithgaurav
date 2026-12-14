@@ -9,11 +9,33 @@ import { CheckCircle2, Award, Users, BookOpen } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "German Language Courses (A1, A2, B1) | German With Gaurav",
+  title: "Online German Courses A1, A2, B1 | German With Gaurav",
   description:
-    "Explore structured online German courses from A1 beginner to B1 intermediate. Small batches of 5–7 students, licensed Netzwerk materials, and Goethe-Zertifikat exam preparation.",
+    "Compare online German courses A1, A2, and B1 in small batches of 5–7 learners. Licensed Netzwerk books & Goethe exam prep. Book a free demo.",
   alternates: {
-    canonical: "/courses",
+    canonical: "https://germanwithgaurav.com/courses",
+  },
+  openGraph: {
+    title: "Online German Courses A1, A2, B1 | German With Gaurav",
+    description:
+      "Compare online German courses A1, A2, and B1 in small batches of 5–7 learners. Licensed Netzwerk books & Goethe exam prep. Book a free demo.",
+    url: "https://germanwithgaurav.com/courses",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German With Gaurav Online Courses A1 A2 B1",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Online German Courses A1, A2, B1 | German With Gaurav",
+    description:
+      "Compare online German courses A1, A2, and B1 in small batches of 5–7 learners. Licensed Netzwerk books & Goethe exam prep. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

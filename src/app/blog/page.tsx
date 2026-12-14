@@ -6,11 +6,33 @@ import { BlogHubClient } from "@/components/BlogHubClient";
 import { FinalCTA } from "@/components/FinalCTA";
 
 export const metadata: Metadata = {
-  title: "Blog - Master German with Expert Tips, Exam Guides & Language Insights | German With Gaurav",
+  title: "German Learning Blog & Exam Tips | German With Gaurav",
   description:
-    "Explore comprehensive guides on CEFR levels (A1 to C2), Goethe exam preparation strategies, German grammar tips, and careers in Germany.",
+    "Practical guides on German A1–B1 courses, Goethe vs telc exams, study in Germany documents, and nursing B2 requirements. Book a free demo today.",
   alternates: {
-    canonical: "/blog",
+    canonical: "https://germanwithgaurav.com/blog",
+  },
+  openGraph: {
+    title: "German Learning Blog & Exam Tips | German With Gaurav",
+    description:
+      "Practical guides on German A1–B1 courses, Goethe vs telc exams, study in Germany documents, and nursing B2 requirements. Book a free demo.",
+    url: "https://germanwithgaurav.com/blog",
+    type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German Learning Blog - German With Gaurav",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "German Learning Blog & Exam Tips | German With Gaurav",
+    description:
+      "Practical guides on German A1–B1 courses, Goethe vs telc exams, study in Germany documents, and nursing B2 requirements. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 
@@ -36,10 +58,10 @@ export default function BlogHubPage() {
 
             {/* Banner Text Content */}
             <div className="relative z-10 max-w-3xl mx-auto px-4 py-8">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#08175e] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight">
                 Blog
               </h1>
-              <p className="text-sm sm:text-base md:text-lg font-bold text-[#08175e] mt-2 sm:mt-3 leading-snug">
+              <p className="text-sm sm:text-base md:text-lg font-bold text-[#dc2626] mt-2 sm:mt-3 leading-snug">
                 Master German with Expert Tips, Exam Guides &amp; Language Insights
               </p>
             </div>

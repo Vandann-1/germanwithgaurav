@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BlogCard } from "@/components/BlogCard";
 import { FinalCTA } from "@/components/FinalCTA";
 import { JsonLd } from "@/components/JsonLd";
+import { ShareCiteWidget } from "@/components/ShareCiteWidget";
 import {
   BookOpen,
   Compass,
@@ -17,18 +18,33 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "German Learning Resources, Exam Guides & Blog | German With Gaurav",
+  title: "German Study Resources & Guides | German With Gaurav",
   description:
-    "Free German language resources, CEFR roadmaps, Goethe-Zertifikat exam preparation guides, grammar tips, and immigration insights curated by Gaurav Raghuvanshi.",
+    "Free German exam syllabi, study-in-Germany checklists, nursing B2 guides, and CEFR roadmaps curated by Gaurav Raghuvanshi. Explore & book a demo.",
   alternates: {
-    canonical: "/resources",
+    canonical: "https://germanwithgaurav.com/resources",
   },
   openGraph: {
-    title: "German Learning Resources, Exam Guides & Blog | German With Gaurav",
+    title: "German Study Resources & Guides | German With Gaurav",
     description:
-      "Free German language resources, CEFR roadmaps, Goethe exam prep guides, and career insights.",
+      "Free German exam syllabi, study-in-Germany checklists, nursing B2 guides, and CEFR roadmaps curated by Gaurav Raghuvanshi. Explore & book a demo.",
     url: "https://germanwithgaurav.com/resources",
     type: "website",
+    images: [
+      {
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "German Learning Resources Hub",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "German Study Resources & Guides | German With Gaurav",
+    description:
+      "Free German exam syllabi, study-in-Germany checklists, nursing B2 guides, and CEFR roadmaps curated by Gaurav Raghuvanshi. Explore & book a demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 
@@ -201,6 +217,16 @@ export default function ResourcesHubPage() {
               <BlogCard key={article.slug} article={article} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Share / Cite Hub */}
+      <section className="py-10 bg-[var(--color-bg-soft)] border-b border-[var(--color-border)]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ShareCiteWidget
+            title="German Learning Resources & Study Guides"
+            url="https://germanwithgaurav.com/resources"
+          />
         </div>
       </section>
 

@@ -21,14 +21,7 @@ export function BatchPosterModal() {
     setIsOpen(false);
   }, []);
 
-  // Automatically pop up when site opens
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 600);
-
-    return () => clearTimeout(timer);
-  }, []);
+  // Opened explicitly via [data-open-batch-poster] triggers or openBatchPosterModal()
 
   useEffect(() => {
     const handleEvent = () => handleOpen();

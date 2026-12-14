@@ -132,22 +132,37 @@ export const coursesData: CourseDetail[] = [
       {
         question: "Do I need any prior knowledge of German before starting A1?",
         answer:
-          "No prior knowledge is needed. The A1 course starts from the absolute foundation—the German alphabet, pronunciation, and basic phonetics—building steadily into sentence formation and real-world conversation.",
+          "No prior knowledge is needed. The A1 course starts from the German alphabet, pronunciation, and basic phonetics—building steadily into real-world conversation.",
       },
       {
         question: "How long does it take to complete the A1 German course?",
         answer:
-          "Our A1 course takes approximately 8 to 10 weeks across 100+ hours of live instruction. We focus on active dialogue repetition so that grammar and vocabulary stick permanently rather than being forgotten after class.",
+          "Our A1 course takes 8 to 10 weeks across 100+ hours of live instruction with 4–5 sessions per week so grammar and vocabulary stick permanently.",
+      },
+      {
+        question: "What are the A1 batch timings and fees?",
+        answer:
+          "Morning, evening, and weekend IST batches are available for students and working professionals. Fee details ([PLACEHOLDER: A1 Batch Fee]) include live classes, licensed Netzwerk PDFs, HD recordings, and mock tests—book a free demo or message us on WhatsApp for exact upcoming batch fees.",
       },
       {
         question: "Does this course prepare me for the official Goethe-Zertifikat A1 exam?",
         answer:
-          "Yes. The course covers all four examination modules (Listening, Reading, Writing, Speaking) and includes dedicated Goethe Start Deutsch mock exams with detailed correction and speaking drills.",
+          "Yes. All four exam modules (Hören, Lesen, Schreiben, Sprechen) are practiced with timed Goethe Start Deutsch 1 mock exams and individual feedback.",
+      },
+      {
+        question: "Is A1 German useful for spouse visas and study abroad?",
+        answer:
+          "Yes. Goethe A1 Start Deutsch 1 meets the German language requirement for family reunion / spouse visas and gives university aspirants a strong foundation toward A2 and B1.",
+      },
+      {
+        question: "Can I attend a free demo class before enrolling?",
+        answer:
+          "Yes. You can book a free 1-on-1 demo consultation with Gaurav Raghuvanshi to test our live teaching style and review the A1 syllabus before enrolling.",
       },
       {
         question: "What happens if I miss a live class?",
         answer:
-          "Every session is recorded and shared with enrolled students for a dedicated access period. You can watch the recording and ask Gaurav any questions before the next class.",
+          "Every session is recorded in HD and shared with enrolled students for revision, and Gaurav answers your questions before the next live class.",
       },
     ],
     nextCourseSlug: "a2",
@@ -249,17 +264,32 @@ export const coursesData: CourseDetail[] = [
       {
         question: "Can I join the A2 German course directly without taking A1 with GWG?",
         answer:
-          "Yes, if you have already completed A1 elsewhere or have equivalent knowledge. We can conduct a quick 10-minute assessment to verify your level before enrollment to ensure you feel confident in class.",
+          "Yes, if you already have foundational A1 knowledge. Gaurav conducts a free 10-minute diagnostic check during your demo call to confirm you are ready for A2.",
+      },
+      {
+        question: "How long is the A2 German course and what is the batch schedule?",
+        answer:
+          "The A2 course runs for 100+ live hours (8–10 weeks) with 4 to 5 sessions per week in morning, evening, and weekend IST batches.",
+      },
+      {
+        question: "What are the fees for the A2 German course?",
+        answer:
+          "Fees ([PLACEHOLDER: A2 Batch Fee]) cover 100+ live hours, licensed Netzwerk A2 PDFs, HD session recordings, and Goethe A2 mock evaluations. Message us on WhatsApp or book a free demo for current batch fees.",
       },
       {
         question: "How difficult is A2 grammar compared to A1?",
         answer:
-          "A2 introduces fundamental concepts like the Dative case, past tenses, and adjective endings. Gaurav breaks these down into straightforward, logical patterns with colourful visual memory aids so you never feel overwhelmed.",
+          "A2 introduces the Dative case, Perfekt past tense, and adjective endings. Gaurav breaks these into clear, visual patterns so learners apply them naturally while speaking.",
       },
       {
-        question: "Will I get speaking practice in every A2 class?",
+        question: "Does A2 prepare me for the Goethe-Zertifikat A2 exam and visa goals?",
         answer:
-          "Absolutely. With our strict limit of 5 to 7 students per batch, every learner participates in active dialogues, debates, and roleplays during every single session.",
+          "Yes. You practice full Hören, Lesen, Schreiben, and Sprechen papers for Goethe A2—ideal for daily living in Germany and stepping toward B1.",
+      },
+      {
+        question: "Will I get speaking practice and a demo class before joining?",
+        answer:
+          "Every batch is capped at 5–7 learners so everyone speaks daily, and you can book a free 1-on-1 demo session with Gaurav before enrolling.",
       },
     ],
     nextCourseSlug: "b1",
@@ -359,19 +389,34 @@ export const coursesData: CourseDetail[] = [
     ],
     faqs: [
       {
-        question: "Is B1 German sufficient for studying in Germany?",
+        question: "How long does the B1 German course take and what are the batch timings?",
         answer:
-          "Many English-taught Master's programs require A2 or B1 German for everyday living, visa clearance, and part-time jobs. For German-taught degrees, B1 is typically the requirement to enter a Studienkolleg (preparatory college) before taking the TestDaF or DSH for C1.",
+          "The B1 course covers 100+ live hours over 10–12 weeks (4–5 classes per week) across morning, evening, and weekend IST slots.",
+      },
+      {
+        question: "What are the fees for the B1 German course?",
+        answer:
+          "Course fees ([PLACEHOLDER: B1 Batch Fee]) include live small-batch classes, licensed Netzwerk B1 materials, HD recordings, and 4-module Goethe B1 mock exams. Book a free demo or WhatsApp us for upcoming batch details.",
+      },
+      {
+        question: "Is B1 German sufficient for studying or working in Germany?",
+        answer:
+          "B1 meets language criteria for Studienkolleg admission, working-student jobs, and higher points on Germany's Opportunity Card (Chancenkarte). Nurses and some clinical roles require B2 after B1.",
       },
       {
         question: "What German level is needed for the Opportunity Card (Chancenkarte)?",
         answer:
-          "The Chancenkarte (Opportunity Card) grants points for language skills. A1 is the minimum requirement for point eligibility, but holding a verified B1 or B2 certificate gives you significantly higher points and makes job interviews in Germany far more successful.",
+          "A1 is the minimum entry requirement, while B1 or B2 significantly increases your points score and interview readiness with German employers.",
       },
       {
         question: "Can the Goethe B1 exam be written module by module?",
         answer:
-          "Yes! Unlike A1 and A2, the Goethe-Zertifikat B1 consists of four separate modules (Listening, Reading, Writing, Speaking) which can be taken and passed individually or together. Our training prepares you thoroughly for all four.",
+          "Yes. Goethe-Zertifikat B1 consists of four independent modules (Listening, Reading, Writing, Speaking) that you can take together or individually. Our bootcamp prepares you for all four.",
+      },
+      {
+        question: "Can I book a free demo class before enrolling in B1?",
+        answer:
+          "Yes. Schedule a free 1-on-1 level check and demo consultation with Gaurav Raghuvanshi to confirm your A2 readiness and reserve your 5–7 student batch seat.",
       },
     ],
   },

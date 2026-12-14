@@ -20,26 +20,33 @@ import {
 import { InstagramIcon, YoutubeIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
-  title: "About Gaurav Raghuvanshi | German Language Teacher (19+ Years) | German With Gaurav",
+  title: "About Gaurav Raghuvanshi | German With Gaurav",
   description:
-    "Meet Gaurav Raghuvanshi, founder and lead German educator at German With Gaurav (Pune). Discover his 19+ year teaching journey, small-batch philosophy (5–7 students), and verified student achievements.",
+    "Meet Gaurav Raghuvanshi, German teacher with 19+ years' experience in Pune & online. Small 5–7 student batches and Goethe prep. Book a free demo.",
   alternates: {
-    canonical: "/about",
+    canonical: "https://germanwithgaurav.com/about",
   },
   openGraph: {
-    title: "About Gaurav Raghuvanshi | German Language Teacher | German With Gaurav",
+    title: "About Gaurav Raghuvanshi | German With Gaurav",
     description:
-      "Learn about Gaurav Raghuvanshi, German educator with 19+ years of teaching experience. Discover the GWG methodology, student achievements, and our Pune language academy.",
+      "Meet Gaurav Raghuvanshi, German teacher with 19+ years' experience in Pune & online. Small 5–7 student batches and Goethe prep. Book a free demo.",
     url: "https://germanwithgaurav.com/about",
     type: "profile",
     images: [
       {
-        url: "https://germanwithgaurav.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-03-at-16.37.13.webp",
+        url: "https://germanwithgaurav.com/images/official-gwg-banner.jpg",
         width: 1200,
         height: 630,
         alt: "Gaurav Raghuvanshi - German Language Teacher",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Gaurav Raghuvanshi | German With Gaurav",
+    description:
+      "Meet Gaurav Raghuvanshi, German teacher with 19+ years' experience in Pune & online. Small 5–7 student batches and Goethe prep. Book a free demo.",
+    images: ["https://germanwithgaurav.com/images/official-gwg-banner.jpg"],
   },
 };
 

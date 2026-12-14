@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
+import { trackEvent } from "@/lib/analytics";
 import {
   ChevronDown,
   ArrowRight,
@@ -35,14 +36,12 @@ export function Navbar() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const navRef = useRef<HTMLElement>(null);
 
-  // Close menus on route change
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setOpenDropdown(null);
   }
 
-  // Lock background scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -54,7 +53,6 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Close desktop dropdowns on outside click or Escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -95,44 +93,35 @@ export function Navbar() {
     pathname === "/learn-german";
 
   return (
-    <header className="sticky top-0 z-[100] w-full academic-nav-glass transition-all shadow-sm">
-      {/* Top Batch Alert Strip - Yellow Marquee on Dark Red Background */}
+    <header className="sticky top-0 z-[100] w-full academic-nav-glass border-b border-[var(--color-border)] transition-all shadow-sm">
+      {/* Top Batch Alert Strip - Yellow Marquee on German Red Background */}
       <div
         data-open-batch-poster
-        className="bg-[#8b0000] text-yellow-300 py-2 px-3 overflow-hidden cursor-pointer select-none hover:bg-[#7a0000] transition-colors"
-        title="Click to view Official Batch Announcement & Schedule"
+        className="bg-[var(--color-secondary-dark)] text-[var(--color-accent)] py-2 px-3 overflow-hidden cursor-pointer select-none hover:bg-[var(--color-secondary)] transition-colors border-b border-[var(--color-accent)]/40"
+        title="View Official Batch Announcement & Schedule"
       >
         <MarqueeTag
           behavior="scroll"
           direction="left"
-          scrollamount="7"
-          className="text-xs sm:text-[13px] font-bold text-yellow-300 tracking-wide cursor-pointer font-montserrat flex items-center"
+          scrollamount="6"
+          className="text-xs sm:text-[13px] font-bold text-[var(--color-accent)] tracking-wide cursor-pointer font-montserrat flex items-center"
         >
           <span className="inline-flex items-center gap-4">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-yellow-300 animate-pulse" />
-            <span className="font-extrabold text-yellow-300 uppercase tracking-wider">
+            <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent)]" />
+            <span className="font-extrabold text-[var(--color-accent)] uppercase tracking-wider">
               NEW COHORTS STARTING SOON:
             </span>
             <span className="text-white font-medium">
-              Small live online batches strictly capped at 5–7 students for A1, A2 &amp; B1.
+              Small live online batches capped at 5–7 students for A1, A2 &amp; B1.
             </span>
-            <span className="text-yellow-400 font-black">✦</span>
+            <span className="text-[var(--color-accent)] font-black">✦</span>
             <span className="text-white font-medium">
-              Trained personally by Gaurav Raghuvanshi (19+ Years Mentorship).
+              Trained personally by Gaurav Raghuvanshi (19+ Years Experience).
             </span>
-            <span className="text-yellow-400 font-black">✦</span>
-            <span className="font-extrabold text-yellow-200 underline underline-offset-4 decoration-yellow-400 hover:text-white transition-colors">
-              👉 Click Here to View Official Batch Notice &amp; Schedule 👈
+            <span className="text-[var(--color-accent)] font-black">✦</span>
+            <span className="font-extrabold text-[#fef08a] underline underline-offset-4">
+              Open Official Batch Notice &amp; Schedule
             </span>
-            <span className="text-yellow-400 font-black">✦</span>
-            <span className="text-white font-medium">
-              Guaranteed 100% active speaking time in every 90-minute session.
-            </span>
-            <span className="text-yellow-400 font-black">✦</span>
-            <span className="text-yellow-300 font-bold">
-              Reserve your seat via WhatsApp: +91 99608 86075
-            </span>
-            <span className="text-yellow-400 font-black">✦</span>
           </span>
         </MarqueeTag>
       </div>
@@ -140,27 +129,27 @@ export function Navbar() {
       <nav ref={navRef} aria-label="Main Navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-20 flex items-center justify-between gap-4">
           
-          {/* Brand Logo & Name */}
+          {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3.5 focus:outline-none shrink-0 group"
-            aria-label="German With Gaurav Home"
+            className="flex items-center gap-3.5 focus:outline-none shrink-0 group min-h-[44px]"
+            aria-label="German With Gaurav Home Page"
           >
             <div className="relative h-11 w-auto aspect-[3.2/1] flex items-center">
               <Image
                 src="/logo.png"
-                alt="German With Gaurav"
+                alt="German With Gaurav Logo"
                 width={150}
                 height={46}
                 priority
                 className="h-10 w-auto object-contain transition-opacity group-hover:opacity-90"
               />
             </div>
-            <div className="hidden sm:block border-l border-[#e5e2da] pl-3.5 py-0.5">
-              <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#64748b]">
+            <div className="hidden sm:block border-l border-[var(--color-border)] pl-3.5 py-0.5">
+              <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text)]">
                 Language Academy
               </span>
-              <span className="block text-[10px] font-semibold text-[#b91c1c]">
+              <span className="block text-[10px] font-bold text-[var(--color-secondary)]">
                 Live Mentorship
               </span>
             </div>
@@ -178,10 +167,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === "courses" ? null : "courses")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   isCoursesActive || openDropdown === "courses"
-                    ? "text-[#121826] bg-[#ede8df]/70"
-                    : "text-[#475569] hover:text-[#121826] hover:bg-[#ede8df]/40"
+                    ? "text-[var(--color-secondary)] bg-[var(--color-bg-soft)]"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-bg-soft)]"
                 }`}
                 aria-expanded={openDropdown === "courses"}
                 aria-haspopup="true"
@@ -189,66 +178,67 @@ export function Navbar() {
                 <span>Courses</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    openDropdown === "courses" ? "rotate-180 text-[#b91c1c]" : "text-[#64748b]"
+                    openDropdown === "courses" ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text-muted)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {openDropdown === "courses" && (
                 <div className="absolute top-full left-0 w-72 pt-2 z-50 animate-menu-open">
-                  <div className="bg-[#faf9f6] rounded-xl border border-[#e5e2da] shadow-xl p-2 space-y-1">
+                  <div className="bg-white rounded-xl border border-[var(--color-border)] shadow-xl p-2 space-y-1">
                     <Link
                       href="/courses/a1"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <span className="w-8 h-8 rounded-md bg-[#b91c1c]/10 text-[#b91c1c] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-8 h-8 rounded-md bg-[var(--color-secondary)] text-[var(--color-accent)] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                         A1
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          A1 German
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          A1 Beginner German Course
                         </p>
-                        <p className="text-xs text-[#64748b]">Beginner foundation &amp; Goethe A1 prep</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Foundation &amp; Goethe A1 prep</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/courses/a2"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <span className="w-8 h-8 rounded-md bg-[#b91c1c]/10 text-[#b91c1c] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-8 h-8 rounded-md bg-[var(--color-secondary)] text-[var(--color-accent)] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                         A2
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          A2 German
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          A2 Elementary German Course
                         </p>
-                        <p className="text-xs text-[#64748b]">Conversational fluency &amp; past tenses</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Dative case &amp; conversational fluency</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/courses/b1"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <span className="w-8 h-8 rounded-md bg-[#b91c1c]/10 text-[#b91c1c] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-8 h-8 rounded-md bg-[var(--color-secondary)] text-[var(--color-accent)] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                         B1
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          B1 German
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          B1 Intermediate German Course
                         </p>
-                        <p className="text-xs text-[#64748b]">Independent workplace &amp; study fluency</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Workplace, university &amp; Goethe B1</p>
                       </div>
                     </Link>
 
-                    <div className="pt-1 border-t border-[#e5e2da]">
+                    <div className="pt-1 border-t border-[var(--color-border)]">
                       <Link
                         href="/courses"
-                        className="flex items-center justify-between p-2 text-xs font-bold text-[#121826] hover:text-[#b91c1c] transition-colors rounded-md"
+                        className="flex items-center justify-between p-2.5 min-h-[44px] text-xs font-bold text-[var(--color-secondary)] hover:text-[var(--color-text)] rounded-md"
                       >
-                        <span>All Courses &amp; Schedules</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>Compare All A1–B1 German Courses</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -265,10 +255,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === "paths" ? null : "paths")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   isLearningPathsActive || openDropdown === "paths"
-                    ? "text-[#121826] bg-[#ede8df]/70"
-                    : "text-[#475569] hover:text-[#121826] hover:bg-[#ede8df]/40"
+                    ? "text-[var(--color-secondary)] bg-[var(--color-bg-soft)]"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-bg-soft)]"
                 }`}
                 aria-expanded={openDropdown === "paths"}
                 aria-haspopup="true"
@@ -276,63 +266,64 @@ export function Navbar() {
                 <span>Learning Paths</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    openDropdown === "paths" ? "rotate-180 text-[#b91c1c]" : "text-[#64748b]"
+                    openDropdown === "paths" ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text-muted)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {openDropdown === "paths" && (
                 <div className="absolute top-full left-0 w-80 pt-2 z-50 animate-menu-open">
-                  <div className="bg-[#faf9f6] rounded-xl border border-[#e5e2da] shadow-xl p-2 space-y-1">
+                  <div className="bg-white rounded-xl border border-[var(--color-border)] shadow-xl p-2 space-y-1">
                     <Link
                       href="/learning-paths/everyday-german"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <Compass className="w-5 h-5 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <Compass className="w-5 h-5 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          Everyday German
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          Everyday German Path
                         </p>
-                        <p className="text-xs text-[#64748b]">Daily life, social confidence &amp; spouse visas</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Daily life, relocation &amp; spouse visas</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/learning-paths/professional-german"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <BookOpen className="w-5 h-5 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <BookOpen className="w-5 h-5 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          Professional German
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          Professional German for Engineers
                         </p>
-                        <p className="text-xs text-[#64748b]">Corporate emails, interviews &amp; Opportunity Cards</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Interviews, Blue Card &amp; Chancenkarte</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/learning-paths/study-in-germany"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <GraduationCap className="w-5 h-5 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <GraduationCap className="w-5 h-5 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          Study in Germany
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          Study in Germany Path
                         </p>
-                        <p className="text-xs text-[#64748b]">University admission &amp; student jobs</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">University admission &amp; student jobs</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/learning-paths/goethe-exam-preparation"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <Award className="w-5 h-5 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <Award className="w-5 h-5 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          Goethe Exam Preparation
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          Goethe Exam Preparation Track
                         </p>
-                        <p className="text-xs text-[#64748b]">Module simulations for A1, A2 &amp; B1 success</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Module simulations for A1, A2 &amp; B1</p>
                       </div>
                     </Link>
                   </div>
@@ -343,10 +334,10 @@ export function Navbar() {
             {/* 3. About Gaurav Direct Link */}
             <Link
               href="/about"
-              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+              className={`inline-flex items-center min-h-[44px] px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 isAboutActive
-                  ? "text-[#121826] bg-[#ede8df]/70"
-                  : "text-[#475569] hover:text-[#121826] hover:bg-[#ede8df]/40"
+                  ? "text-[var(--color-secondary)] bg-[var(--color-bg-soft)]"
+                  : "text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-bg-soft)]"
               }`}
             >
               About Gaurav
@@ -361,10 +352,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === "resources" ? null : "resources")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   isResourcesActive || openDropdown === "resources"
-                    ? "text-[#121826] bg-[#ede8df]/70"
-                    : "text-[#475569] hover:text-[#121826] hover:bg-[#ede8df]/40"
+                    ? "text-[var(--color-secondary)] bg-[var(--color-bg-soft)]"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-bg-soft)]"
                 }`}
                 aria-expanded={openDropdown === "resources"}
                 aria-haspopup="true"
@@ -372,63 +363,64 @@ export function Navbar() {
                 <span>Resources</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    openDropdown === "resources" ? "rotate-180 text-[#b91c1c]" : "text-[#64748b]"
+                    openDropdown === "resources" ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text-muted)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {openDropdown === "resources" && (
                 <div className="absolute top-full left-0 w-72 pt-2 z-50 animate-menu-open">
-                  <div className="bg-[#faf9f6] rounded-xl border border-[#e5e2da] shadow-xl p-2 space-y-1">
+                  <div className="bg-white rounded-xl border border-[var(--color-border)] shadow-xl p-2 space-y-1">
                     <Link
                       href="/blog"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <FileText className="w-4 h-4 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <FileText className="w-4 h-4 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          Blog &amp; Articles
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          German Blog &amp; Exam Guides
                         </p>
-                        <p className="text-xs text-[#64748b]">In-depth educational guides</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Goethe, study visa &amp; nursing guides</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/resources"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <Sparkles className="w-4 h-4 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <Sparkles className="w-4 h-4 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          German Guides
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          Knowledge &amp; Study Hub
                         </p>
-                        <p className="text-xs text-[#64748b]">Case blueprints, tenses &amp; grammar rules</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Syllabi, checklists &amp; grammar guides</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/method"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <Compass className="w-4 h-4 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <Compass className="w-4 h-4 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          The GWG Method
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          The GWG Teaching Method
                         </p>
-                        <p className="text-xs text-[#64748b]">Understand • Practice • Speak • Master</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Understand • Practice • Speak • Master</p>
                       </div>
                     </Link>
 
                     <Link
                       href="/faq"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#ede8df] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-lg hover:bg-[var(--color-bg-soft)] transition-colors group"
                     >
-                      <HelpCircle className="w-4 h-4 text-[#b91c1c] mt-0.5 shrink-0" />
+                      <HelpCircle className="w-4 h-4 text-[var(--color-secondary)] mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-bold text-[#121826] group-hover:text-[#b91c1c] transition-colors">
-                          FAQs
+                        <p className="text-sm font-bold text-[var(--color-text)] group-hover:text-[var(--color-secondary)]">
+                          German Course FAQs
                         </p>
-                        <p className="text-xs text-[#64748b]">Answers on batches, exams &amp; timings</p>
+                        <p className="text-xs text-[var(--color-text-muted)]">Fees, batches, exams &amp; timings</p>
                       </div>
                     </Link>
                   </div>
@@ -438,225 +430,282 @@ export function Navbar() {
 
           </div>
 
-          {/* Desktop Right Side CTAs */}
+          {/* Desktop Right Side CTAs (Unified Single Primary Accent CTA) */}
           <div className="hidden lg:flex items-center gap-3">
             <a
               href={siteConfig.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg font-semibold text-xs text-[#121826] bg-[#ede8df]/80 hover:bg-[#ede8df] border border-[#d5d0c5] transition-colors"
-              aria-label="Direct WhatsApp consultation"
+              onClick={() => trackEvent("whatsapp_click", { location: "navbar" })}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg font-bold text-xs btn-cta-secondary"
+              aria-label="WhatsApp consultation with Gaurav"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-[#15803d]" />
+              <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
 
             <Link
               href="/book-demo"
-              className="inline-flex items-center justify-center px-4.5 py-2.5 rounded-lg font-bold text-xs tracking-wide uppercase text-white bg-[#121826] hover:bg-[#b91c1c] transition-colors shadow-xs"
+              onClick={() => trackEvent("demo_booking", { source: "navbar_cta" })}
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-extrabold text-xs tracking-wide uppercase btn-cta-primary shadow-xs"
             >
               Book Free Demo
             </Link>
           </div>
 
-          {/* Mobile Menu Hamburger Button */}
+          {/* Mobile Minimal Hamburger Button (>= 44px tap target) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-11 h-11 flex items-center justify-center text-[#121826] rounded-lg border border-[#e5e2da] bg-white focus:outline-none"
+            className="lg:hidden min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-[var(--color-text)] hover:text-[var(--color-secondary)] transition-colors focus:outline-none cursor-pointer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#b91c1c]" /> : <Menu className="w-5 h-5" />}
+            <Menu className="w-7 h-7 stroke-[1.75]" aria-hidden="true" />
           </button>
 
         </div>
       </nav>
 
-      {/* Mobile Drawer (Zero Horizontal Overflow) */}
+      {/* Mobile Fullscreen Clean Centered Menu (matching minimal reference style) */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-[#faf9f6] z-50 overflow-y-auto border-t border-[#e5e2da] animate-menu-open flex flex-col justify-between"
+          className="lg:hidden fixed inset-0 z-[200] bg-white flex flex-col justify-between overflow-y-auto animate-menu-open"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile Navigation Drawer"
+          aria-label="Mobile Navigation Menu"
         >
-          <div className="p-4 space-y-2">
-            
-            {/* Mobile Accordion: Courses */}
-            <div className="border border-[#e5e2da] rounded-xl overflow-hidden bg-white">
+          {/* Top-right Minimal Close Button */}
+          <div className="flex items-center justify-end px-6 pt-5 pb-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-[var(--color-text)] hover:text-[var(--color-secondary)] transition-colors cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-7 h-7 stroke-[1.75]" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Centered Clean Navigation List */}
+          <nav
+            aria-label="Mobile Menu Links"
+            className="flex-1 flex flex-col items-center justify-center px-6 py-4 space-y-3 text-center"
+          >
+            {/* Home */}
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] inline-flex items-center justify-center px-4 text-2xl font-medium tracking-tight transition-colors ${
+                pathname === "/"
+                  ? "text-[var(--color-secondary)] font-semibold"
+                  : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+              }`}
+            >
+              Home
+            </Link>
+
+            {/* Courses Accordion */}
+            <div className="w-full max-w-xs">
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("courses")}
-                className="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-sm text-[#121826]"
+                aria-expanded={mobileAccordions.courses}
+                className={`relative w-full min-h-[44px] inline-flex items-center justify-center px-10 text-2xl font-medium tracking-tight transition-colors cursor-pointer ${
+                  isCoursesActive
+                    ? "text-[var(--color-secondary)] font-semibold"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+                }`}
               >
                 <span>Courses</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#64748b] transition-transform ${
-                    mobileAccordions.courses ? "rotate-180 text-[#b91c1c]" : ""
+                  className={`w-5 h-5 stroke-[1.75] absolute right-2 transition-transform duration-200 ${
+                    mobileAccordions.courses ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {mobileAccordions.courses && (
-                <div className="px-4 pb-3 pt-1 space-y-2 border-t border-[#f7f5f0] text-sm">
+                <div className="pt-1 pb-2 space-y-1">
                   <Link
                     href="/courses/a1"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
                     A1 German Course (Beginner)
                   </Link>
                   <Link
                     href="/courses/a2"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
                     A2 German Course (Elementary)
                   </Link>
                   <Link
                     href="/courses/b1"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
                     B1 German Course (Intermediate)
                   </Link>
                   <Link
                     href="/courses"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#b91c1c] font-bold"
+                    className="flex items-center justify-center min-h-[44px] text-base font-semibold text-[var(--color-secondary)]"
                   >
-                    All Courses &amp; Syllabi →
+                    Compare All Courses (A1–B1)
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Mobile Accordion: Learning Paths */}
-            <div className="border border-[#e5e2da] rounded-xl overflow-hidden bg-white">
+            {/* Learning Paths Accordion */}
+            <div className="w-full max-w-xs">
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("learningPaths")}
-                className="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-sm text-[#121826]"
+                aria-expanded={mobileAccordions.learningPaths}
+                className={`relative w-full min-h-[44px] inline-flex items-center justify-center px-10 text-2xl font-medium tracking-tight transition-colors cursor-pointer ${
+                  isLearningPathsActive
+                    ? "text-[var(--color-secondary)] font-semibold"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+                }`}
               >
                 <span>Learning Paths</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#64748b] transition-transform ${
-                    mobileAccordions.learningPaths ? "rotate-180 text-[#b91c1c]" : ""
+                  className={`w-5 h-5 stroke-[1.75] absolute right-2 transition-transform duration-200 ${
+                    mobileAccordions.learningPaths ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {mobileAccordions.learningPaths && (
-                <div className="px-4 pb-3 pt-1 space-y-2 border-t border-[#f7f5f0] text-sm">
+                <div className="pt-1 pb-2 space-y-1">
                   <Link
                     href="/learning-paths/everyday-german"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Everyday German
+                    Everyday German Path
                   </Link>
                   <Link
                     href="/learning-paths/professional-german"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Professional German
+                    Professional German for Engineers
                   </Link>
                   <Link
                     href="/learning-paths/study-in-germany"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Study in Germany
+                    Study in Germany Path
                   </Link>
                   <Link
                     href="/learning-paths/goethe-exam-preparation"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Goethe Exam Preparation
+                    Goethe Exam Preparation Track
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Mobile Link: About Gaurav */}
+            {/* About Gaurav */}
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full px-4 py-3.5 font-bold text-sm text-[#121826] bg-white border border-[#e5e2da] rounded-xl hover:text-[#b91c1c]"
+              className={`min-h-[44px] inline-flex items-center justify-center px-4 text-2xl font-medium tracking-tight transition-colors ${
+                isAboutActive
+                  ? "text-[var(--color-secondary)] font-semibold"
+                  : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+              }`}
             >
-              About Gaurav Raghuvanshi
+              About Gaurav
             </Link>
 
-            {/* Mobile Accordion: Resources */}
-            <div className="border border-[#e5e2da] rounded-xl overflow-hidden bg-white">
+            {/* Resources Accordion */}
+            <div className="w-full max-w-xs">
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("resources")}
-                className="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-sm text-[#121826]"
+                aria-expanded={mobileAccordions.resources}
+                className={`relative w-full min-h-[44px] inline-flex items-center justify-center px-10 text-2xl font-medium tracking-tight transition-colors cursor-pointer ${
+                  isResourcesActive
+                    ? "text-[var(--color-secondary)] font-semibold"
+                    : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+                }`}
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#64748b] transition-transform ${
-                    mobileAccordions.resources ? "rotate-180 text-[#b91c1c]" : ""
+                  className={`w-5 h-5 stroke-[1.75] absolute right-2 transition-transform duration-200 ${
+                    mobileAccordions.resources ? "rotate-180 text-[var(--color-secondary)]" : "text-[var(--color-text)]"
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
               {mobileAccordions.resources && (
-                <div className="px-4 pb-3 pt-1 space-y-2 border-t border-[#f7f5f0] text-sm">
+                <div className="pt-1 pb-2 space-y-1">
                   <Link
                     href="/blog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Blog &amp; Articles
+                    German Blog &amp; Exam Guides
                   </Link>
                   <Link
                     href="/resources"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    German Guides &amp; Resources
+                    Knowledge &amp; Study Hub
                   </Link>
                   <Link
                     href="/method"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    The GWG Method
+                    The GWG Teaching Method
                   </Link>
                   <Link
                     href="/faq"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-[#475569] hover:text-[#b91c1c] font-medium"
+                    className="flex items-center justify-center min-h-[44px] text-base text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
                   >
-                    Frequently Asked Questions
+                    German Course FAQs
                   </Link>
                 </div>
               )}
             </div>
 
-          </div>
-
-          {/* Mobile Bottom Actions */}
-          <div className="p-4 border-t border-[#e5e2da] bg-white space-y-3 mt-auto">
-            <button
-              type="button"
-              data-open-batch-poster
+            {/* Contact */}
+            <Link
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8b0000] to-[#b91c1c] shadow-xs cursor-pointer font-montserrat"
+              className={`min-h-[44px] inline-flex items-center justify-center px-4 text-2xl font-medium tracking-tight transition-colors ${
+                pathname === "/contact"
+                  ? "text-[var(--color-secondary)] font-semibold"
+                  : "text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+              }`}
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>View Official Batch Poster</span>
-            </button>
+              Contact
+            </Link>
+          </nav>
 
+          {/* Clean Bottom Conversion Actions */}
+          <div className="px-6 pb-8 pt-4 max-w-xs mx-auto w-full space-y-3">
             <Link
               href="/book-demo"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center py-3.5 px-4 rounded-xl font-bold text-sm tracking-wide uppercase text-white bg-[#121826] hover:bg-[#b91c1c] transition-colors"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                trackEvent("demo_booking", { source: "mobile_drawer_cta" });
+              }}
+              className="w-full flex items-center justify-center py-3.5 px-6 rounded-xl font-extrabold text-sm tracking-wide uppercase btn-cta-primary"
             >
               Book Free Demo
             </Link>
@@ -665,13 +714,13 @@ export function Navbar() {
               href={siteConfig.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-[#121826] bg-[#ede8df] hover:bg-[#e2dcd0] border border-[#d5d0c5] transition-colors"
+              onClick={() => trackEvent("whatsapp_click", { location: "mobile_drawer" })}
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm btn-cta-secondary"
             >
-              <PhoneCall className="w-4 h-4 text-[#15803d]" />
-              <span>Chat on WhatsApp</span>
+              <PhoneCall className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp Consultation</span>
             </a>
           </div>
-
         </div>
       )}
     </header>
