@@ -21,12 +21,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.germanwithgaurav.com" }],
-        destination: "https://germanwithgaurav.com/:path*",
-        permanent: true,
-      },
       // Clean Information Architecture Redirects
       {
         source: "/book-a-free-demo",
